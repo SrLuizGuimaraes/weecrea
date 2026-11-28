@@ -11,7 +11,7 @@ export function Tabela({ colunas, children, vazio = 'Nada por aqui ainda.', alin
     <div className="overflow-x-auto rounded-cartao border border-borda bg-superficie">
       <table className="w-full min-w-[520px] border-collapse text-sm">
         <thead>
-          <tr className="border-b border-borda text-left text-[13px] text-suave">
+          <tr className="border-b border-borda text-left bg-subtil text-xs text-fraco">
             {colunas.map((c, i) => (
               <th key={i} className={cx('px-4 py-2.5 font-semibold', alinharDireita.includes(i) && 'text-right')}>{c}</th>
             ))}
@@ -36,7 +36,7 @@ export function Abas({ abas, ativa }: { abas: { chave: string; rotulo: ReactNode
     <nav className="flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-controle bg-superficie-2 p-[3px]" aria-label="Abas">
       {abas.map((a) => (
         <Link key={a.chave} href={a.href} aria-current={a.chave === ativa ? 'page' : undefined}
-          className={cx('whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition',
+          className={cx('whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-semibold transition',
             a.chave === ativa ? 'bg-superficie font-semibold text-texto shadow-sm' : 'text-suave hover:text-texto')}>
           {a.rotulo}
         </Link>

@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cx } from './cx';
 
 export const classeEntrada =
-  'w-full rounded-controle border border-borda bg-superficie px-3 py-2 text-sm text-texto placeholder:text-suave focus:border-destaque focus:outline-none disabled:opacity-60';
+  'w-full rounded-controle border border-borda-forte bg-superficie px-3 py-2 text-sm text-texto placeholder:text-fraco hover:border-fraco focus:border-texto focus:outline-none focus:ring-[3px] focus:ring-destaque/55 disabled:opacity-60';
 
 function Moldura({ rotulo, ajuda, erro, children, className }: { rotulo?: ReactNode; ajuda?: ReactNode; erro?: ReactNode; children: ReactNode; className?: string }) {
   return (
