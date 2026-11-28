@@ -46,7 +46,7 @@ export function MenuLateral({ perfil, titulo, nome, sair }: { perfil: Perfil; ti
   const [aberto, setAberto] = useState(false);
   const ativo = (href: string) => caminho === href || (href !== '/weethub' && caminho.startsWith(`${href}/`));
   return (
-    <aside className="sticky top-0 z-30 border-b border-borda bg-fundo md:h-screen md:w-64 md:shrink-0 md:border-r md:border-b-0">
+    <aside className="sticky top-0 z-30 border-b border-borda bg-superficie md:h-screen md:w-64 md:shrink-0 md:border-r md:border-b-0">
       <div className="flex items-center justify-between gap-2 p-4">
         <div className="min-w-0">
           <Logo alturaClasse="h-7" />
@@ -60,9 +60,9 @@ export function MenuLateral({ perfil, titulo, nome, sair }: { perfil: Perfil; ti
         <nav className="flex flex-col gap-0.5">
           {ITENS_MENU[perfil].map(({ href, rotulo, Icone }) => (
             <Link key={href} href={href} onClick={() => setAberto(false)} aria-current={ativo(href) ? 'page' : undefined}
-              className={cx('flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition',
-                ativo(href) ? 'bg-superficie-2 font-semibold text-texto' : 'font-medium text-texto hover:bg-superficie-2')}>
-              <Icone size={18} />{rotulo}
+              className={cx('flex items-center gap-3 rounded-controle px-2.5 py-2 text-[13.5px] transition',
+                ativo(href) ? 'bg-inverso font-semibold text-sobre-inverso' : 'font-semibold text-suave hover:bg-superficie-2 hover:text-texto')}>
+              <span className={ativo(href) ? 'text-destaque dark:text-sobre-inverso' : undefined}><Icone size={18} /></span>{rotulo}
             </Link>
           ))}
         </nav>

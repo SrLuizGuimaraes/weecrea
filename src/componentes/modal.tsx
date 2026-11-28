@@ -17,7 +17,7 @@ export function Modal({ gatilho, titulo, children, largura = 'max-w-lg' }: {
     <>
       {isValidElement(gatilho) ? cloneElement(gatilho, { onClick: abrir }) : gatilho}
       <dialog ref={ref} onClick={(e) => { if (e.target === ref.current) fechar(); }}
-        className={`m-auto w-[calc(100%-2rem)] ${largura} rounded-2xl border border-borda bg-superficie p-0 text-texto backdrop:bg-black/50`}>
+        className={`m-auto w-[calc(100%-2rem)] ${largura} rounded-modal border border-borda bg-superficie p-0 text-texto backdrop:bg-black/50`}>
         <div className="flex items-center justify-between border-b border-borda px-5 py-3">
           <h2 className="font-semibold">{titulo}</h2>
           <button type="button" onClick={fechar} aria-label="Fechar" className="rounded-lg p-1 hover:bg-superficie-2"><X size={18} /></button>

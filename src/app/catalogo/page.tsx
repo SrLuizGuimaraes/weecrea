@@ -47,7 +47,7 @@ export default function Catalogo() {
           <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-destaque text-destaque-texto"><Simbolo className="h-6" /></span>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {[['Amarelo', 'bg-destaque text-destaque-texto', '#F0C617'], ['Preto', 'bg-[#090909] text-[#EDE7DF]', '#090909'], ['Lilás', 'bg-lilas text-[#090909]', '#AC8BDD'], ['Off-white', 'bg-[#EDE7DF] text-[#090909] border border-borda', '#EDE7DF']].map(([nome, classe, hex]) => (
+          {[['Amarelo', 'bg-destaque text-destaque-texto', '#FDD406'], ['Preto', 'bg-[#0B0B0B] text-white', '#0B0B0B'], ['Lilás', 'bg-lilas text-[#0B0B0B]', '#B388FF'], ['Branco', 'bg-white text-[#0B0B0B] border border-borda', '#FFFFFF']].map(([nome, classe, hex]) => (
             <div key={nome} className={`rounded-controle p-3 text-sm font-semibold ${classe}`}>{nome}<p className="text-xs font-normal opacity-80">{hex}</p></div>
           ))}
         </div>
