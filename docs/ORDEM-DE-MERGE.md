@@ -45,7 +45,7 @@ gh pr edit 16 --base main
 
 ## Depois do último merge
 
-- Publique o painel de novo: `scripts/publicar-painel.sh`.
+- O painel (GitHub Pages) se atualiza sozinho.
 - Marque as caixinhas das issues (o painel só lê o que está lá).
 
 ## O que esta ordem não cobre

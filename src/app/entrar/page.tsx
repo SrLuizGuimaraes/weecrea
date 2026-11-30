@@ -15,11 +15,11 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
   const mensagem = (erro && MENSAGENS[erro]) || (aviso && MENSAGENS[aviso]);
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
-      <form action={entrar} className="w-full max-w-sm space-y-4 rounded-2xl border border-[var(--borda)] bg-superficie p-6">
-        <div>
-          <h1 className="sr-only">WEECREA</h1>
-          <Logo alturaClasse="h-9" className="mb-3" />
-          <p className="text-sm opacity-70">Entre na sua conta</p>
+      <form action={entrar} className="w-full max-w-sm space-y-4 rounded-modal border border-borda bg-superficie p-8 shadow-sm">
+        <div className="mb-2 text-center">
+          <Logo alturaClasse="h-8" className="mb-6" />
+          <h1 className="text-xl font-bold">Entrar</h1>
+          <p className="mt-1 text-sm text-suave">Entre na sua conta</p>
         </div>
         {!process.env.DATABASE_URL && (
           <p role="status" className="rounded-lg bg-aviso-fraco px-3 py-2 text-sm text-aviso">
@@ -32,12 +32,12 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
           </p>
         )}
         <input type="hidden" name="voltar" value={voltar ?? ''} />
-        <label className="block space-y-1">
+        <label className="block space-y-1.5">
           <span className="text-sm font-medium">E-mail</span>
           <input name="email" type="email" required autoComplete="email"
             className="w-full rounded-lg border border-[var(--borda)] bg-transparent px-3 py-2" />
         </label>
-        <label className="block space-y-1">
+        <label className="block space-y-1.5">
           <span className="text-sm font-medium">Senha</span>
           <input name="senha" type="password" required autoComplete="current-password"
             className="w-full rounded-lg border border-[var(--borda)] bg-transparent px-3 py-2" />
