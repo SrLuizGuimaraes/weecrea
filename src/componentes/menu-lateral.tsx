@@ -49,7 +49,7 @@ export function MenuLateral({ perfil, titulo, nome, sair }: { perfil: Perfil; ti
     <aside className="sticky top-0 z-30 border-b border-borda bg-superficie md:h-screen md:w-64 md:shrink-0 md:border-r md:border-b-0">
       <div className="flex items-center justify-between gap-2 p-4">
         <div className="min-w-0">
-          <Logo alturaClasse="h-7" />
+          <Logo alturaClasse="h-9" />
           <p className="truncate text-xs text-suave">{titulo}</p>
         </div>
         <button type="button" className="rounded-lg p-2 hover:bg-superficie-2 md:hidden" onClick={() => setAberto(!aberto)} aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-expanded={aberto}>

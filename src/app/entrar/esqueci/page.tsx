@@ -10,7 +10,7 @@ export default async function Esqueci({ searchParams }: { searchParams: Promise<
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <form action={pedirLink} className="w-full max-w-sm space-y-4 rounded-modal border border-borda bg-superficie p-8 shadow-sm">
-        <div className="flex justify-center pb-2"><Logo alturaClasse="h-8" /></div>
+        <div className="flex justify-center pb-2"><Logo alturaClasse="h-10" /></div>
         <h1 className="text-xl font-semibold">Esqueci minha senha</h1>
         {enviado ? (
           <p role="status">Se o e-mail estiver cadastrado, você vai receber um link em instantes.</p>

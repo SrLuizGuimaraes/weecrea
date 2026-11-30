@@ -27,7 +27,7 @@ export default async function DefinirSenha({ params, searchParams }: {
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm space-y-4 rounded-modal border border-borda bg-superficie p-8 shadow-sm">
-        <div className="flex justify-center pb-2"><Logo alturaClasse="h-8" /></div>
+        <div className="flex justify-center pb-2"><Logo alturaClasse="h-10" /></div>
         <h1 className="text-xl font-semibold">Definir senha</h1>
         {!r.ok ? (
           <>
