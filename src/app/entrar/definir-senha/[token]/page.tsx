@@ -26,8 +26,8 @@ export default async function DefinirSenha({ params, searchParams }: {
   const campo = 'w-full rounded-lg border border-[var(--borda)] bg-transparent px-3 py-2';
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm space-y-4 rounded-2xl border border-[var(--borda)] p-6">
-        <Logo alturaClasse="h-8" className="mb-2" />
+      <div className="w-full max-w-sm space-y-4 rounded-modal border border-borda bg-superficie p-8 shadow-sm">
+        <div className="flex justify-center pb-2"><Logo alturaClasse="h-8" /></div>
         <h1 className="text-xl font-semibold">Definir senha</h1>
         {!r.ok ? (
           <>

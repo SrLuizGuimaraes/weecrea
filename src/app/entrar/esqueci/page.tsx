@@ -9,14 +9,14 @@ export default async function Esqueci({ searchParams }: { searchParams: Promise<
   const { enviado } = await searchParams;
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
-      <form action={pedirLink} className="w-full max-w-sm space-y-4 rounded-2xl border border-[var(--borda)] p-6">
-        <Logo alturaClasse="h-8" className="mb-2" />
+      <form action={pedirLink} className="w-full max-w-sm space-y-4 rounded-modal border border-borda bg-superficie p-8 shadow-sm">
+        <div className="flex justify-center pb-2"><Logo alturaClasse="h-8" /></div>
         <h1 className="text-xl font-semibold">Esqueci minha senha</h1>
         {enviado ? (
           <p role="status">Se o e-mail estiver cadastrado, você vai receber um link em instantes.</p>
         ) : (
           <>
-            <label className="block space-y-1">
+            <label className="block space-y-1.5">
               <span className="text-sm font-medium">E-mail</span>
               <input name="email" type="email" required autoComplete="email"
                 className="w-full rounded-lg border border-[var(--borda)] bg-transparent px-3 py-2" />
