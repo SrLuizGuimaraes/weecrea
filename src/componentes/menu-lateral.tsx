@@ -49,14 +49,14 @@ export function MenuLateral({ perfil, titulo, nome, sair }: { perfil: Perfil; ti
     <aside className="sticky top-0 z-30 border-b border-borda bg-superficie md:h-screen md:w-64 md:shrink-0 md:border-r md:border-b-0">
       <div className="flex items-center justify-between gap-2 p-4">
         <div className="min-w-0">
-          <Logo alturaClasse="h-7" />
+          <Logo alturaClasse="h-9" />
           <p className="truncate text-xs text-suave">{titulo}</p>
         </div>
         <button type="button" className="rounded-lg p-2 hover:bg-superficie-2 md:hidden" onClick={() => setAberto(!aberto)} aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-expanded={aberto}>
           {aberto ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
-      <div className={cx('flex-col px-3 pb-4 md:flex md:h-[calc(100vh-76px)]', aberto ? 'flex' : 'hidden')}>
+      <div className={cx('flex-col px-3 pb-4 md:flex md:h-[calc(100vh-84px)]', aberto ? 'flex' : 'hidden')}>
         <nav className="flex flex-col gap-0.5">
           {ITENS_MENU[perfil].map(({ href, rotulo, Icone }) => (
             <Link key={href} href={href} onClick={() => setAberto(false)} aria-current={ativo(href) ? 'page' : undefined}

@@ -17,7 +17,7 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
     <main className="flex min-h-screen items-center justify-center px-4">
       <form action={entrar} className="w-full max-w-sm space-y-4 rounded-modal border border-borda bg-superficie p-8 shadow-sm">
         <div className="mb-2 text-center">
-          <Logo alturaClasse="h-8" className="mb-6" />
+          <Logo alturaClasse="h-11" className="mb-6" />
           <h1 className="text-xl font-bold">Entrar</h1>
           <p className="mt-1 text-sm text-suave">Entre na sua conta</p>
         </div>

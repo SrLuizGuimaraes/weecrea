@@ -8,7 +8,7 @@ import { cx } from './cx';
 export function Logo({ className, alturaClasse = 'h-7' }: { className?: string; alturaClasse?: string }) {
   return (
     <span className={cx('inline-flex shrink-0 items-center text-texto', className)} role="img" aria-label="WEECREA">
-      <svg viewBox="0 48 1960 222" aria-hidden="true" className={cx('block w-auto', alturaClasse)}>
+      <svg viewBox="0 0 1930 302" aria-hidden="true" className={cx('block w-auto', alturaClasse)}>
         <path fill="#FDD406" d="M153.49,217.73c-3.13-2.85-3.92-4.68-4.71-9.54l-84.65,79.78c-8.62,8.12-16.84,13.79-29.56,13.95-12.56.16-24.73-6.07-30.41-16.87-5.69-10.84-6.35-26.67,3.15-35.75l83.07-79.28L17.51,107.88c-7.06-8.73-9.39-20.22-6.21-30.82,3.25-10.88,11.85-19.34,22.86-22.45,14.17-5.2,25.77-.47,36.42,8.59l77.51,65.92.48-98.05C148.66,12.67,166.27.31,183.55,0c17.61-.3,34.15,11.83,34.26,30.2l.4,66.62,109.98.59c18.93.1,31.37,19.6,29.29,36.57-2.27,18.57-17.92,31.3-36.96,29.91l-107.43.13-9.98,4.34,83.67,79.01c9.19,8.67,10.02,22.88,5.64,33.81-10.21,25.48-43.41,23.59-53.12,14.74L153.49,217.73Z"/>
         <polygon fill="currentColor" points="732.56 66.06 707.47 140.96 673.46 239.57 665.89 262.29 613.63 262.22 569.5 125.74 525.46 262.31 473.18 262.23 449.25 190.14 407.61 66.29 460.12 65.95 489.42 155.92 501.51 194.69 541.04 66.11 598.37 66.03 622.33 141.99 639.33 196.55 680.21 66.12 732.56 66.06"/>
         <path fill="currentColor" d="M1147.69,202.9c1.49.11,6.37.41,5.93,1.91-9.09,30.98-32.3,51.29-63.3,58.97-43.91,10.89-95.88,2.02-123.13-35.93-24.12-33.59-27.07-78.49-8.24-115.16,24.4-47.5,82.45-64.83,132.38-49.96,34.15,10.17,59.05,37.29,66.01,72.17,2.72,13.62,3.39,26.79,1.95,41.57l-162.13.09c1.85,15.04,9.3,28.44,21.46,36.86,20.13,13.95,46.13,15.36,67.83,4.73,8.31-4.07,13.39-10.42,17.72-18.46L1147.69,202.9ZM1109.5,140.43c-1.09-13.81-8.41-21.96-17.5-29.56-21.01-14.21-48.89-15.45-70.88-2.18-11.89,7.18-19.9,18.44-22.91,31.82L1109.5,140.43Z"/>
@@ -25,7 +25,7 @@ export function Logo({ className, alturaClasse = 'h-7' }: { className?: string; 
 /** Estrela da marca. Cor = cor do texto ao redor. */
 export function Simbolo({ className, titulo }: { className?: string; titulo?: string }) {
   return (
-    <svg viewBox="0 40 340 270" className={cx('inline-block shrink-0', className)} role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true} fill="currentColor">
+    <svg viewBox="0 0 358 302" className={cx('inline-block shrink-0', className)} role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true} fill="currentColor">
       <path d={SIMBOLO} />
     </svg>
   );
