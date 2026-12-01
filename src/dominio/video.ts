@@ -4,6 +4,7 @@ export interface EntradaVideo { arquivoUrl?: string; miniaturaUrl?: string; link
 export type ResultadoVideo = { ok: true; dado: { arquivoUrl: string; miniaturaUrl?: string; link?: string } } | { ok: false; erro: string };
 
 const LINK_REDE = /^https?:\/\/([a-z0-9-]+\.)*(instagram\.com|tiktok\.com)\//i;
+const LINK_INSTAGRAM = /^https?:\/\/([a-z0-9-]+\.)*instagram\.com\//i;
 /** Só aceitamos arquivos que estão no nosso armazenamento (Vercel Blob), nunca uma URL qualquer. */
 const URL_BLOB = /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i;
 
@@ -17,4 +18,22 @@ export function validarEnvioVideo(f: EntradaVideo): ResultadoVideo {
   // O link da publicação é opcional (para quando o creator já tiver postado).
   if (link && !LINK_REDE.test(link)) return { ok: false, erro: 'O link precisa ser do Instagram ou do TikTok.' };
   return { ok: true, dado: { arquivoUrl, ...(miniaturaUrl ? { miniaturaUrl } : {}), ...(link ? { link } : {}) } };
+}
+
+export type RedeDoLink = 'instagram' | 'tiktok';
+
+/** Rede social a que o link pertence (pelo endereço), ou undefined se não for Instagram nem TikTok. */
+export function redeDoLink(link: string): RedeDoLink | undefined {
+  const l = link.trim();
+  if (!LINK_REDE.test(l)) return undefined;
+  return l.toLowerCase().includes('instagram.com/') && LINK_INSTAGRAM.test(l) ? 'instagram' : 'tiktok';
+}
+
+/** "Já postei": confere o link da publicação e descobre a rede sozinho. */
+export function validarLinkPublicacao(link: string): { ok: true; link: string; rede: RedeDoLink } | { ok: false; erro: string } {
+  const l = link.trim();
+  if (!l) return { ok: false, erro: 'Cole o link da publicação.' };
+  const rede = redeDoLink(l);
+  if (!rede) return { ok: false, erro: 'O link precisa ser do Instagram ou do TikTok (começar com https://).' };
+  return { ok: true, link: l, rede };
 }

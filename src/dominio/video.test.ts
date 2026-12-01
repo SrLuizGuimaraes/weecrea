@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validarEnvioVideo } from './video';
+import { redeDoLink, validarEnvioVideo, validarLinkPublicacao } from './video';
 
 const blob = 'https://abc123.public.blob.vercel-storage.com/videos/x-AbC.mp4';
 
@@ -20,5 +20,21 @@ describe('envio de vídeo pelo creator', () => {
     expect(validarEnvioVideo({ arquivoUrl: blob, link: ' https://www.instagram.com/reel/abc/ ' })).toMatchObject({ ok: true, dado: { link: 'https://www.instagram.com/reel/abc/' } });
     expect(validarEnvioVideo({ arquivoUrl: blob, link: 'https://vm.tiktok.com/xyz/' })).toMatchObject({ ok: true });
     expect(validarEnvioVideo({ arquivoUrl: blob, link: 'https://youtube.com/watch?v=1' })).toMatchObject({ ok: false });
+  });
+});
+
+describe('já postei: link da publicação', () => {
+  it('descobre a rede pelo endereço', () => {
+    expect(redeDoLink('https://www.instagram.com/reel/abc/')).toBe('instagram');
+    expect(redeDoLink('https://instagram.com/p/xyz')).toBe('instagram');
+    expect(redeDoLink('https://www.tiktok.com/@a/video/1')).toBe('tiktok');
+    expect(redeDoLink('https://vm.tiktok.com/ZM123/')).toBe('tiktok');
+    expect(redeDoLink('https://youtube.com/watch?v=1')).toBeUndefined();
+    expect(redeDoLink('instagram.com/reel/abc')).toBeUndefined();
+  });
+  it('valida e devolve link limpo mais a rede', () => {
+    expect(validarLinkPublicacao('  https://www.instagram.com/reel/abc/  ')).toEqual({ ok: true, link: 'https://www.instagram.com/reel/abc/', rede: 'instagram' });
+    expect(validarLinkPublicacao('')).toMatchObject({ ok: false, erro: 'Cole o link da publicação.' });
+    expect(validarLinkPublicacao('https://facebook.com/x')).toMatchObject({ ok: false });
   });
 });
