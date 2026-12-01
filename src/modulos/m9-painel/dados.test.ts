@@ -27,4 +27,10 @@ describe('faturamento da loja (painel)', () => {
     const l1 = faturamentoDaLoja(D, 'l1', f).total, l2 = faturamentoDaLoja(D, 'l2', f).total;
     expect(l1).not.toBe(l2);
   });
+  it('compara com o período anterior de mesma duração', () => {
+    const r = faturamentoDaLoja(D, 'l1', f);
+    expect(r.anterior.ate < f.de).toBe(true);
+    expect(r.anterior.total).toBeGreaterThanOrEqual(0);
+    expect(r.variacao.total.texto).toMatch(/^(▲ +|▼ −|novo|0%)/);
+  });
 });
