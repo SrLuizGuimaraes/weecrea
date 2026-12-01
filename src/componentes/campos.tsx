@@ -8,8 +8,8 @@ export const classeEntrada =
 
 function Moldura({ rotulo, ajuda, erro, children, className }: { rotulo?: ReactNode; ajuda?: ReactNode; erro?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <label className={cx('block space-y-1', className)}>
-      {rotulo && <span className="text-sm font-medium">{rotulo}</span>}
+    <label className={cx('block space-y-1.5', className)}>
+      {rotulo && <span className="block text-sm font-medium">{rotulo}</span>}
       {children}
       {erro ? <span className="block text-xs text-perigo">{erro}</span> : ajuda && <span className="block text-xs text-suave">{ajuda}</span>}
     </label>
@@ -48,8 +48,8 @@ export function Selecao({ rotulo, ajuda, erro, className, opcoes, children, ...r
 
 export function CaixaSelecao({ rotulo, className, ...resto }: ComponentProps<'input'> & { rotulo?: ReactNode }) {
   return (
-    <label className={cx('inline-flex cursor-pointer items-center gap-2 text-sm', className)}>
-      <input type="checkbox" className="size-4 rounded border-borda accent-[var(--cor-destaque)]" {...resto} />
+    <label className={cx('flex w-fit cursor-pointer items-center gap-2.5 py-1.5 text-sm leading-snug', className)}>
+      <input type="checkbox" className="size-4 shrink-0 rounded border-borda accent-[var(--cor-destaque)]" {...resto} />
       {rotulo}
     </label>
   );
