@@ -7017,7 +7017,8 @@
    "rede": "instagram",
    "formato": "story",
    "link": "https://instagram.com/reel/exemplo-v1",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v1.mp4",
+   "arquivoUrl": "/exemplos/videos/ex1.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex1.jpg",
    "tamanhoBytes": 252706816,
    "duracaoSeg": 61,
    "tags": [
@@ -7041,7 +7042,8 @@
    "rede": "instagram",
    "formato": "feed",
    "link": "https://instagram.com/reel/exemplo-v2",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v2.mp4",
+   "arquivoUrl": "/exemplos/videos/ex2.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex2.jpg",
    "tamanhoBytes": 211812352,
    "duracaoSeg": 45,
    "tags": [
@@ -7066,7 +7068,8 @@
    "rede": "tiktok",
    "formato": "tiktok",
    "link": "https://tiktok.com/@juliaandrade/video/exemplo-v3",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v3.mp4",
+   "arquivoUrl": "/exemplos/videos/ex3.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex3.jpg",
    "tamanhoBytes": 38797312,
    "duracaoSeg": 73,
    "tags": [
@@ -7091,7 +7094,8 @@
    "rede": "instagram",
    "formato": "story",
    "link": "https://instagram.com/reel/exemplo-v4",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v4.mp4",
+   "arquivoUrl": "/exemplos/videos/ex4.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex4.jpg",
    "tamanhoBytes": 199229440,
    "duracaoSeg": 56,
    "tags": [
@@ -7115,7 +7119,8 @@
    "rede": "instagram",
    "formato": "reels",
    "link": "https://instagram.com/reel/exemplo-v5",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v5.mp4",
+   "arquivoUrl": "/exemplos/videos/ex5.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex5.jpg",
    "tamanhoBytes": 165675008,
    "duracaoSeg": 47,
    "tags": [
@@ -7139,7 +7144,8 @@
    "rede": "instagram",
    "formato": "story",
    "link": "https://instagram.com/reel/exemplo-v6",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v6.mp4",
+   "arquivoUrl": "/exemplos/videos/ex6.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex6.jpg",
    "tamanhoBytes": 144703488,
    "duracaoSeg": 44,
    "tags": [
@@ -7163,7 +7169,8 @@
    "rede": "tiktok",
    "formato": "tiktok",
    "link": "https://tiktok.com/@sofiabezerra/video/exemplo-v7",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v7.mp4",
+   "arquivoUrl": "/exemplos/videos/ex7.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex7.jpg",
    "tamanhoBytes": 42991616,
    "duracaoSeg": 52,
    "tags": [
@@ -7187,7 +7194,8 @@
    "rede": "instagram",
    "formato": "feed",
    "link": "https://instagram.com/reel/exemplo-v8",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v8.mp4",
+   "arquivoUrl": "/exemplos/videos/ex1.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex1.jpg",
    "tamanhoBytes": 85983232,
    "duracaoSeg": 69,
    "tags": [
@@ -7344,7 +7352,8 @@
    "rede": "instagram",
    "formato": "reels",
    "link": "https://instagram.com/reel/exemplo-v15",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v15.mp4",
+   "arquivoUrl": "/exemplos/videos/ex1.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex1.jpg",
    "tamanhoBytes": 165675008,
    "duracaoSeg": 58,
    "tags": [
@@ -7367,7 +7376,8 @@
    "rede": "instagram",
    "formato": "reels",
    "link": "https://instagram.com/reel/exemplo-v16",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v16.mp4",
+   "arquivoUrl": "/exemplos/videos/ex2.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex2.jpg",
    "tamanhoBytes": 39845888,
    "duracaoSeg": 78,
    "tags": [
@@ -7390,7 +7400,8 @@
    "rede": "tiktok",
    "formato": "tiktok",
    "link": "https://tiktok.com/@sofiabezerra/video/exemplo-v17",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v17.mp4",
+   "arquivoUrl": "/exemplos/videos/ex3.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex3.jpg",
    "tamanhoBytes": 124780544,
    "duracaoSeg": 44,
    "tags": [
@@ -7413,7 +7424,8 @@
    "rede": "tiktok",
    "formato": "tiktok",
    "link": "https://tiktok.com/@rafalima/video/exemplo-v18",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v18.mp4",
+   "arquivoUrl": "/exemplos/videos/ex4.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex4.jpg",
    "tamanhoBytes": 76546048,
    "duracaoSeg": 54,
    "tags": [
@@ -7436,7 +7448,8 @@
    "rede": "tiktok",
    "formato": "tiktok",
    "link": "https://tiktok.com/@rafalima/video/exemplo-v19",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/v19.mp4",
+   "arquivoUrl": "/exemplos/videos/ex5.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex5.jpg",
    "tamanhoBytes": 61865984,
    "duracaoSeg": 39,
    "tags": [
@@ -7539,7 +7552,8 @@
    "id": "v24",
    "lojaId": "l1",
    "origem": "upload_loja",
-   "arquivoUrl": "https://exemplo.blob.vercel-storage.com/videos/whatsapp-cliente.mp4",
+   "arquivoUrl": "/exemplos/videos/ex3.mp4",
+   "miniaturaUrl": "/exemplos/videos/ex3.jpg",
    "tamanhoBytes": 47185920,
    "duracaoSeg": 32,
    "tags": [
