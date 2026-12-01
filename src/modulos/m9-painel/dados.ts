@@ -25,6 +25,27 @@ function pedidosPagos(D: DadosExemplo, lojaId: string, f: FiltroPainel) {
     && diaEmSaoPaulo(p.pagoEm) >= f.de && diaEmSaoPaulo(p.pagoEm) <= f.ate);
 }
 
+/** Quanto o cliente pagou no pedido (com frete), menos o que foi devolvido. */
+const valorFaturado = (p: { totalCentavos: Centavos; devolvidoCentavos: Centavos }) => Math.max(0, p.totalCentavos - p.devolvidoCentavos);
+
+/**
+ * Faturamento da loja no período: tudo que os clientes pagaram (todos os pedidos pagos, com ou sem cupom)
+ * e a parte que veio pelos cupons de creator gerados pela plataforma. O filtro de creator só afeta a parte dos cupons.
+ */
+export function faturamentoDaLoja(D: DadosExemplo, lojaId: string, f: FiltroPainel) {
+  const noPeriodo = (p: { pagoEm?: string }) => !!p.pagoEm && diaEmSaoPaulo(p.pagoEm) >= f.de && diaEmSaoPaulo(p.pagoEm) <= f.ate;
+  const pagos = D.pedidos.filter((p) => p.lojaId === lojaId && (p.estado === 'pago' || p.estado === 'devolvido_parcial') && noPeriodo(p));
+  const viaCupom = pagos.filter((p) => p.creatorId && (!f.creatorId || p.creatorId === f.creatorId));
+  const total = pagos.reduce((s, p) => s + valorFaturado(p), 0);
+  const cupons = viaCupom.reduce((s, p) => s + valorFaturado(p), 0);
+  return {
+    total, pedidosTotal: pagos.length,
+    cupons, pedidosCupons: viaCupom.length,
+    semCupom: Math.max(0, total - cupons), pedidosSemCupom: pagos.length - viaCupom.length,
+    percentualCupons: total > 0 ? Math.round((cupons / total) * 1000) / 10 : 0,
+  };
+}
+
 export function painelDaLoja(D: DadosExemplo, lojaId: string, f: FiltroPainel) {
   const pedidos = pedidosPagos(D, lojaId, f);
   const vendas = pedidos.reduce((s, p) => s + valorVenda(p), 0);
@@ -76,6 +97,7 @@ export function painelDaLoja(D: DadosExemplo, lojaId: string, f: FiltroPainel) {
 
   return {
     indicadores: { vendas, pedidos: pedidos.length, ticket: pedidos.length ? Math.round(vendas / pedidos.length) : 0, creatorsAtivos, videos, aPagar },
+    faturamento: faturamentoDaLoja(D, lojaId, f),
     serie, porSemana, rankingCreators, produtos, ufs, creatorsDoFiltro,
   };
 }

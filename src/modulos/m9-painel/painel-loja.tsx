@@ -1,6 +1,6 @@
 'use client';
 // Painel de vendas da loja (M9). Usado em /loja/painel e no "ver como cliente" da Weethub. Lê o estado da demonstração.
-import { BarChart3, DollarSign, Film, ShoppingBag, Users, Wallet } from 'lucide-react';
+import { BarChart3, DollarSign, Film, ShoppingBag, Ticket, Users, Wallet } from 'lucide-react';
 import { Abas, Cartao, CartaoIndicador, Chip, Tabela, Td } from '@/componentes';
 import { classeEntrada } from '@/componentes/campos';
 import { BarrasHorizontais, GraficoColunas, MapaBrasil } from '@/componentes/graficos';
@@ -18,6 +18,7 @@ export function PainelLoja({ lojaId, params, base }: { lojaId: string; params: P
   const { D } = useDemo();
   const f = lerFiltro(D, params);
   const d = painelDaLoja(D, lojaId, f);
+  const fat = d.faturamento;
   const visao = params.visao === 'creator' ? 'creator' : 'periodo';
   const link = (extra: Record<string, string | undefined>) => {
     const q = new URLSearchParams();
@@ -45,10 +46,37 @@ export function PainelLoja({ lojaId, params, base }: { lojaId: string; params: P
           <button type="submit" className="h-10 rounded-controle bg-texto px-4 text-sm font-semibold text-fundo">Filtrar</button>
         </Form>
       </div>
-      <p className="text-xs text-suave">Período: {formatarData(f.de)} a {formatarData(f.ate)}. Vendas = base de comissão dos pedidos pagos com cupom de creator, menos devoluções.</p>
+      <p className="text-xs text-suave">Período: {formatarData(f.de)} a {formatarData(f.ate)}. Os números de vendas abaixo usam a base de comissão dos pedidos pagos com cupom de creator, menos devoluções.</p>
+
+      <Cartao titulo="Faturamento da loja no período">
+        <div className="grid gap-4 md:grid-cols-3">
+          <div>
+            <p className="text-xs text-suave">Total faturado pelos clientes</p>
+            <p className="text-3xl font-bold tracking-tight">{formatarReais(fat.total)}</p>
+            <p className="text-xs text-suave">{formatarNumero(fat.pedidosTotal)} pedidos pagos, com ou sem cupom</p>
+          </div>
+          <div className="rounded-cartao border-2 border-dashed border-destaque bg-destaque-fraco p-3">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-destaque-tinta"><Ticket size={14} />Veio pelos cupons dos creators</p>
+            <p className="text-3xl font-bold tracking-tight text-destaque-tinta">{formatarReais(fat.cupons)}</p>
+            <p className="text-xs text-suave">{formatarNumero(fat.pedidosCupons)} pedidos · {fat.percentualCupons.toLocaleString('pt-BR')}% do total</p>
+          </div>
+          <div>
+            <p className="text-xs text-suave">Sem cupom de creator</p>
+            <p className="text-3xl font-bold tracking-tight text-suave">{formatarReais(fat.semCupom)}</p>
+            <p className="text-xs text-suave">{formatarNumero(fat.pedidosSemCupom)} pedidos</p>
+          </div>
+        </div>
+        <div className="mt-4" role="img" aria-label={`Cupons de creators: ${fat.percentualCupons}% do faturamento`}>
+          <div className="flex h-3 overflow-hidden rounded-full bg-superficie-2">
+            <div className="bg-destaque transition-all" style={{ width: `${Math.min(100, fat.percentualCupons)}%` }} />
+          </div>
+          <div className="mt-1 flex justify-between text-xs text-suave"><span>Cupons dos creators</span><span>Demais vendas</span></div>
+        </div>
+        <p className="mt-2 text-xs text-suave">Valores pagos pelos clientes (com frete), menos devoluções. {f.creatorId ? 'A parte dos cupons mostra só o creator filtrado; o total é da loja toda.' : ''}</p>
+      </Cartao>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <CartaoIndicador rotulo="Vendas" valor={formatarReais(i.vendas)} icone={<DollarSign size={14} />} />
+        <CartaoIndicador rotulo="Vendas com cupom (base de comissão)" valor={formatarReais(i.vendas)} icone={<DollarSign size={14} />} />
         <CartaoIndicador rotulo="Pedidos com cupom" valor={formatarNumero(i.pedidos)} icone={<ShoppingBag size={14} />} />
         <CartaoIndicador rotulo="Ticket médio" valor={formatarReais(i.ticket)} icone={<BarChart3 size={14} />} />
         <CartaoIndicador rotulo="Creators ativos" valor={i.creatorsAtivos} icone={<Users size={14} />} />
