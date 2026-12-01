@@ -6,10 +6,11 @@ import { formatarReais } from '@/dominio/dinheiro';
 import { useDados } from '@/lib/dados-reais-cliente';
 import { mudarCupomServidor, sincronizarProdutosServidor } from '@/modulos/m3-nuvemshop/servidor';
 import { cuponsDaLoja, produtosDaLoja } from '@/modulos/m3-nuvemshop/dados';
+import { SugeridosLoja } from '@/modulos/m3-nuvemshop/sugeridos-loja';
 
 export function TelaProdutos({ lojaId, aba: a }: { lojaId: string; aba?: string }) {
   const { D, executar } = useDados();
-  const aba = a === 'cupons' ? 'cupons' : 'produtos';
+  const aba = a === 'cupons' ? 'cupons' : a === 'sugeridos' ? 'sugeridos' : 'produtos';
   const produtos = produtosDaLoja(D, lojaId);
   const cupons = cuponsDaLoja(D, lojaId);
   const conectada = D.lojas.find((l) => l.id === lojaId)!.nuvemshopConectada;
@@ -22,8 +23,9 @@ export function TelaProdutos({ lojaId, aba: a }: { lojaId: string; aba?: string 
       <div className="mb-4"><Abas ativa={aba} abas={[
         { chave: 'produtos', rotulo: `Produtos (${produtos.length})`, href: '?aba=produtos' },
         { chave: 'cupons', rotulo: `Cupons (${cupons.length})`, href: '?aba=cupons' },
+        { chave: 'sugeridos', rotulo: `Sugeridos aos creators (${D.categoriasSugeridas.filter((c) => c.lojaId === lojaId).length})`, href: '?aba=sugeridos' },
       ]} /></div>
-      {aba === 'produtos' ? (
+      {aba === 'sugeridos' ? <SugeridosLoja lojaId={lojaId} /> : aba === 'produtos' ? (
         <Tabela colunas={['Produto', 'Categoria', 'Preço', 'Vendidos', 'Em campanhas ativas']} alinharDireita={[2, 3, 4]}>
           {produtos.map(({ produto: p, vendidos, campanhas }) => (
             <tr key={p.id}>

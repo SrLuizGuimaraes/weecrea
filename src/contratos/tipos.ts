@@ -126,5 +126,8 @@ export interface Video {
   enviadoEm: DataISO;
 }
 
+/** Categoria de produtos que a loja sugere aos creators (ex.: "Mais vendidos"). */
+export interface CategoriaSugerida { id: string; lojaId: string; nome: string; descricao?: string; produtoIds: string[] }
+
 export interface Colecao { id: string; lojaId: string; nome: string; videoIds: string[] }
 

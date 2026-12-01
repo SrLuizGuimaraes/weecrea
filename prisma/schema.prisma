@@ -90,6 +90,7 @@ model Loja {
   afiliacoes Afiliacao[]
   cupons     Cupom[]
   produtos   Produto[]
+  categoriasSugeridas CategoriaSugerida[]
   beneficios Beneficio[]
   campanhas  Campanha[]
   pedidos    Pedido[]
@@ -197,6 +198,19 @@ model Cupom {
   criadoEm          DateTime    @default(now())
 
   @@unique([lojaId, codigoNormalizado])
+}
+
+// Categoria de produtos sugeridos pela loja para os creators divulgarem (ex.: "Mais vendidos", "Para começar").
+model CategoriaSugerida {
+  id         String   @id @default(cuid())
+  lojaId     String
+  loja       Loja     @relation(fields: [lojaId], references: [id])
+  nome       String
+  descricao  String?
+  produtoIds String[] @default([])
+  criadoEm   DateTime @default(now())
+
+  @@index([lojaId])
 }
 
 model Produto {

@@ -29,6 +29,7 @@ export const ITENS_MENU: Record<Perfil, Item[]> = {
     { href: '/creator/inicio', rotulo: 'Início', Icone: Home },
     { href: '/creator/campanhas', rotulo: 'Campanhas', Icone: Megaphone },
     { href: '/creator/conteudos', rotulo: 'Conteúdos', Icone: Clapperboard },
+    { href: '/creator/produtos', rotulo: 'Produtos sugeridos', Icone: Package },
     { href: '/creator/financeiro', rotulo: 'Financeiro', Icone: Wallet },
     { href: '/creator/marketplace', rotulo: 'Marketplace', Icone: Store },
     { href: '/creator/perfil', rotulo: 'Perfil', Icone: UserRound },

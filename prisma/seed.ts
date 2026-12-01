@@ -151,6 +151,10 @@ async function main() {
     skipDuplicates: true,
     data: d.colecoes.map((c) => ({ id: c.id, lojaId: c.lojaId, nome: c.nome, videoIds: c.videoIds })),
   });
+  await db.categoriaSugerida.createMany({
+    skipDuplicates: true,
+    data: d.categoriasSugeridas.map((c) => ({ id: c.id, lojaId: c.lojaId, nome: c.nome, descricao: c.descricao ?? null, produtoIds: c.produtoIds })),
+  });
 
   const contagem = {
     lojas: await db.loja.count(), usuarios: await db.usuario.count(), creators: await db.creator.count(),

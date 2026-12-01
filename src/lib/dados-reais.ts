@@ -5,7 +5,7 @@
 // e os números agregados das campanhas das lojas em que está afiliado.
 // Por enquanto traz só o que M5 a M7 precisam; comissões, pagamentos e coleções vêm vazios (M8, M10).
 import 'server-only';
-import type { Afiliacao, Beneficio, Campanha, Creator, Loja, Participacao, Pedido, Produto, Video, Cupom } from '@/contratos/tipos';
+import type { Afiliacao, Beneficio, Campanha, CategoriaSugerida, Creator, Loja, Participacao, Pedido, Produto, Video, Cupom } from '@/contratos/tipos';
 import { statusDaCampanha } from '@/dominio/campanha';
 import { db } from '@/lib/db';
 import type { DadosExemplo } from '../../dados-exemplo/gerar';
@@ -55,6 +55,9 @@ export const mapProduto = (p: any): Produto => ({
   ...(p.imagemUrl ? { imagemUrl: p.imagemUrl } : {}),
 });
 
+export const mapCategoriaSugerida = (c: any): CategoriaSugerida => ({
+  id: c.id, lojaId: c.lojaId, nome: c.nome, ...(c.descricao ? { descricao: c.descricao } : {}), produtoIds: c.produtoIds,
+});
 export const mapBeneficio = (b: any): Beneficio => ({
   id: b.id, lojaId: b.lojaId, nome: b.nome, tipo: b.tipo, recompensa: b.recompensa,
   ...(b.multiplicadorX100 != null ? { multiplicadorX100: b.multiplicadorX100 } : {}),
@@ -107,7 +110,7 @@ const mapVideo = (v: any, ocultarArquivos = false): Video => ({
 
 const vazio = (hoje: string): DadosExemplo => ({
   geradoEm: new Date().toISOString(), hoje, usuarios: [], lojas: [], creators: [], afiliacoes: [], cupons: [], produtos: [],
-  beneficios: [], campanhas: [], participacoes: [], pedidos: [], comissoes: [], pagamentos: [], videos: [], colecoes: [],
+  beneficios: [], campanhas: [], participacoes: [], pedidos: [], comissoes: [], pagamentos: [], videos: [], colecoes: [], categoriasSugeridas: [],
 });
 
 /** Tudo da loja (visão da loja). */
@@ -126,6 +129,7 @@ export async function carregarDadosLoja(lojaId: string, hoje: string): Promise<D
   const D = vazio(hoje);
   if (!loja) return D;
   D.lojas = [mapLoja(loja)];
+  D.categoriasSugeridas = (await db.categoriaSugerida.findMany({ where: { lojaId }, orderBy: { criadoEm: 'asc' } })).map(mapCategoriaSugerida);
   D.afiliacoes = afs.map(mapAfiliacao);
   D.creators = afs.map((a) => mapCreator(a.creator));
   D.cupons = cupons.map(mapCupom);
@@ -175,6 +179,8 @@ export async function carregarDadosCreator(creatorId: string, hoje: string): Pro
     db.video.findMany({ where: { campanhaId: { in: campIds } } }),
   ]);
   D.creators = [mapCreator(creator)];
+  const lojasAprovadas = afs.filter((a) => a.status === 'aprovado').map((a) => a.lojaId);
+  D.categoriasSugeridas = (await db.categoriaSugerida.findMany({ where: { lojaId: { in: lojasAprovadas } }, orderBy: { criadoEm: 'asc' } })).map(mapCategoriaSugerida);
   D.lojas = afs.map((a) => mapLoja(a.loja));
   D.afiliacoes = afs.map(mapAfiliacao);
   D.cupons = cupons.map(mapCupom);
