@@ -1,6 +1,7 @@
 // Roteiro de teste do ciclo completo (guia, passos 3 a 14) rodando sobre as ações da demonstração.
 import { describe, expect, it } from 'vitest';
 import inicial from '../../dados-exemplo/dados.json';
+import { hojeSP } from '@/lib/datas';
 import type { DadosExemplo } from '../../dados-exemplo/gerar';
 import { cadastrarCreator, type FormularioCadastro } from './m6-cadastro/acoes';
 import { aprovarCreator, salvarCriterios } from './m7-aprovacao/acoes';
@@ -25,7 +26,7 @@ describe('ciclo completo na demonstração', () => {
     salvarCriterios(D, 'l1', { ...loja.criterios, aprovacaoAutomatica: true, seguidoresMin: 5000, engajamentoMinBps: 0, segmentosAceitos: [] });
     loja.retencaoDias = 0;
     // 4. campanha ativa com meta individual (hoje), sem produtos = todos
-    const hoje = new Date().toISOString().slice(0, 10);
+    const hoje = hojeSP();
     const k = salvarCampanha(D, 'l1', { nome: 'Teste', produtoIds: [], inicio: hoje, fim: '2099-12-31', metaCentavos: 100000, metaIndividualCentavos: 30000,
       comissaoBps: 1500, visibilidade: 'aberta', entrega: 'publicar', briefing: 'b', tags: ['t'], beneficioIds: ['b1'], publicar: true });
     expect(D.campanhas.find((c) => c.id === k)!.status).toBe('ativa');
