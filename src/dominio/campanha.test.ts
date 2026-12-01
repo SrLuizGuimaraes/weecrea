@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Campanha, Participacao } from '@/contratos/tipos';
-import { campanhaVisivelPara, statusDaCampanha, validarEdicaoCampanhaAtiva } from './campanha';
+import { campanhaVisivelPara, motivoParaNaoExcluir, motivoParaNaoVoltarARascunho, statusAoPublicar, statusDaCampanha, validarEdicaoCampanhaAtiva } from './campanha';
 
 const k = (p: Partial<Campanha> = {}): Campanha => ({
   id: 'k1', lojaId: 'l1', nome: 'Verão', produtoIds: [], inicio: '2026-11-01', fim: '2026-11-30', metaCentavos: 100000,
@@ -50,5 +50,26 @@ describe('R-35 campanhaVisivelPara', () => {
     expect(campanhaVisivelPara(c, 'c1', part('aceito'))).toBe(true);
     expect(campanhaVisivelPara(c, 'c1', part('removido'))).toBe(false);
     expect(campanhaVisivelPara(c, 'c2', part('convidado'))).toBe(false);
+  });
+});
+
+describe('voltar, reativar e excluir campanha', () => {
+  const vazio = { aceitos: 0, pedidos: 0, videos: 0 };
+  it('reativar ou publicar recalcula o status pelas datas; com prazo vencido pede para editar o fim', () => {
+    expect(statusAoPublicar(k({ status: 'cancelada' }), '2026-11-10')).toBe('ativa');
+    expect(statusAoPublicar(k({ status: 'rascunho' }), '2026-10-20')).toBe('agendada');
+    expect(() => statusAoPublicar(k({ status: 'cancelada' }), '2026-12-05')).toThrow(/fim/);
+  });
+  it('voltar para rascunho só sem creator aceito e sem venda na campanha', () => {
+    expect(motivoParaNaoVoltarARascunho(k({ status: 'ativa' }), vazio)).toBeUndefined();
+    expect(motivoParaNaoVoltarARascunho(k({ status: 'cancelada' }), vazio)).toBeUndefined();
+    expect(motivoParaNaoVoltarARascunho(k({ status: 'ativa' }), { ...vazio, aceitos: 1 })).toMatch(/aceit/);
+    expect(motivoParaNaoVoltarARascunho(k({ status: 'agendada' }), { ...vazio, pedidos: 2 })).toMatch(/venda/);
+    expect(motivoParaNaoVoltarARascunho(k({ status: 'rascunho' }), vazio)).toMatch(/já é rascunho/);
+  });
+  it('excluir só sem creator aceito, venda ou vídeo', () => {
+    expect(motivoParaNaoExcluir(vazio)).toBeUndefined();
+    expect(motivoParaNaoExcluir({ ...vazio, videos: 1 })).toMatch(/cancele/i);
+    expect(motivoParaNaoExcluir({ ...vazio, aceitos: 3 })).toMatch(/cancele/i);
   });
 });

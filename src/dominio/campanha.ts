@@ -28,3 +28,29 @@ export function campanhaVisivelPara(c: Campanha, creatorId: string, participacoe
   if (c.visibilidade === 'aberta') return true;
   return participacoes.some((p) => p.campanhaId === c.id && p.creatorId === creatorId && (p.status === 'convidado' || p.status === 'aceito'));
 }
+
+/** O que já está ligado à campanha: creators que aceitaram, vendas atribuídas e vídeos enviados. */
+export interface VinculosCampanha { aceitos: number; pedidos: number; videos: number }
+
+/** Publicar um rascunho ou reativar uma cancelada: o status volta a seguir as datas (R-12). */
+export function statusAoPublicar(c: Campanha, hoje: DataISO): Campanha['status'] {
+  const status = statusDaCampanha({ ...c, status: 'agendada' }, hoje);
+  if (status === 'encerrada') throw new Error('O prazo desta campanha já acabou. Edite a data de fim antes de publicar ou reativar.');
+  return status;
+}
+
+/** Voltar para rascunho só enquanto nenhum creator aceitou e nenhuma venda entrou na campanha (não mexe em comissão). */
+export function motivoParaNaoVoltarARascunho(c: Campanha, v: VinculosCampanha): string | undefined {
+  if (c.status === 'rascunho') return 'A campanha já é rascunho.';
+  if (v.aceitos > 0) return `${v.aceitos} creator(s) já aceitaram esta campanha. Cancele em vez de voltar para rascunho.`;
+  if (v.pedidos > 0) return 'Já há venda atribuída a esta campanha. Cancele em vez de voltar para rascunho.';
+  return undefined;
+}
+
+/** Excluir só campanha sem creator aceito, venda ou vídeo; com histórico, o caminho é cancelar. */
+export function motivoParaNaoExcluir(v: VinculosCampanha): string | undefined {
+  if (v.aceitos > 0 || v.pedidos > 0 || v.videos > 0) {
+    return 'Esta campanha já tem creators, vendas ou vídeos. Cancele para guardar o histórico em vez de excluir.';
+  }
+  return undefined;
+}
