@@ -40,6 +40,9 @@ describe('ciclo completo na demonstração', () => {
     // 8. A aceita a campanha e envia vídeo
     const idA = D.creators.find((c) => c.email === 'ana.teste@exemplo.com')!.id;
     aceitarCampanha(D, idA, k);
+    // A regra exige aceite ANTES do pagamento; num computador rápido os dois caem no mesmo milissegundo.
+    const aceite = D.participacoes.find((x) => x.campanhaId === k && x.creatorId === idA)!;
+    aceite.aceitaEm = new Date(Date.now() - 1000).toISOString();
     const v = enviarVideo(D, { lojaId: 'l1', origem: 'creator', creatorId: idA, campanhaId: k, rede: 'instagram', link: 'https://instagram.com/reel/x' });
     expect(D.videos.find((x) => x.id === v)!.status).toBe('em_analise');
     // 9. loja aprova
