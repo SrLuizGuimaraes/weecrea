@@ -348,14 +348,14 @@ for (const p of participacoes.filter((x) => x.status === 'aceito')) {
     videos.push({
       id, lojaId: k.lojaId, campanhaId: k.id, creatorId: creator.id, origem: 'creator', rede, formato: escolher(formatos[rede]),
       link: rede === 'instagram' ? `https://instagram.com/reel/exemplo-${id}` : `https://tiktok.com/@${creator.tiktok?.perfil}/video/exemplo-${id}`,
-      ...(k.entrega !== 'publicar' ? { arquivoUrl: `https://exemplo.blob.vercel-storage.com/videos/${id}.mp4`, tamanhoBytes: entre(20, 280) * 1024 * 1024 } : {}),
+      ...(k.entrega !== 'publicar' ? { arquivoUrl: `/exemplos/videos/ex${videos.length % 7 + 1}.mp4`, miniaturaUrl: `/exemplos/videos/ex${videos.length % 7 + 1}.jpg`, tamanhoBytes: entre(20, 280) * 1024 * 1024 } : {}),
       duracaoSeg: entre(15, 90), tags: k.tags, status, ...(status === 'reprovado' ? { motivoReprovacao: 'Produto aparece pouco no vídeo.' } : {}),
       views: entre(800, 60000), curtidas: entre(40, 4000), comentarios: entre(0, 300), publicadoEm: `${enviado}T18:00:00Z`,
       direito: k.entrega === 'publicar' ? 'organico' : 'organico_e_anuncio', enviadoEm: `${enviado}T17:00:00Z`,
     });
   }
 }
-videos.push({ id: `v${videos.length + 1}`, lojaId: 'l1', origem: 'upload_loja', arquivoUrl: 'https://exemplo.blob.vercel-storage.com/videos/whatsapp-cliente.mp4',
+videos.push({ id: `v${videos.length + 1}`, lojaId: 'l1', origem: 'upload_loja', arquivoUrl: '/exemplos/videos/ex3.mp4', miniaturaUrl: '/exemplos/videos/ex3.jpg',
   tamanhoBytes: 45 * 1024 * 1024, duracaoSeg: 32, tags: ['cliente'], status: 'aprovado', direito: 'organico', enviadoEm: '2026-11-18T12:00:00Z' });
 
 const colecoes: Colecao[] = [
