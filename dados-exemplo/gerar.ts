@@ -5,7 +5,7 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type {
-  Afiliacao, Beneficio, Campanha, Colecao, Comissao, Creator, Cupom, ItemPedido, Loja,
+  Afiliacao, Beneficio, Campanha, CategoriaSugerida, Colecao, Comissao, Creator, Cupom, ItemPedido, Loja,
   Pagamento, Participacao, Pedido, Produto, Usuario, Video, Rede,
 } from '../src/contratos/tipos';
 
@@ -26,6 +26,7 @@ export interface DadosExemplo {
   pagamentos: Pagamento[];
   videos: Video[];
   colecoes: Colecao[];
+  categoriasSugeridas: CategoriaSugerida[];
   /** Só na demonstração: dados de pagamento do creator, já mascarados (no banco, cifrados). */
   pagamentoCreator?: Record<string, { cpfMascarado: string; tipoPix: string; pixMascarado: string }>;
 }
@@ -362,9 +363,17 @@ const colecoes: Colecao[] = [
   { id: 'col2', lojaId: 'l2', nome: 'Para anúncio', videoIds: videos.filter((v) => v.lojaId === 'l2' && v.direito === 'organico_e_anuncio').slice(0, 3).map((v) => v.id) },
 ];
 
+const categoriasSugeridas: CategoriaSugerida[] = ['l1', 'l2', 'l3'].flatMap((lojaId) => {
+  const ps = produtos.filter((p) => p.lojaId === lojaId);
+  return [
+    { id: `cs-${lojaId}-1`, lojaId, nome: 'Mais vendidos', descricao: 'Os que mais convertem. Ótimos para começar.', produtoIds: ps.slice(0, 3).map((p) => p.id) },
+    { id: `cs-${lojaId}-2`, lojaId, nome: 'Lançamentos', descricao: 'Novidades da loja para mostrar primeiro.', produtoIds: ps.slice(3, 6).map((p) => p.id) },
+  ];
+});
+
 const dados: DadosExemplo = {
   geradoEm: '2026-11-25', hoje: HOJE, usuarios, lojas, creators, afiliacoes, cupons, produtos, beneficios, campanhas,
-  participacoes, pedidos, comissoes, pagamentos, videos, colecoes,
+  participacoes, pedidos, comissoes, pagamentos, videos, colecoes, categoriasSugeridas,
 };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -7572,5 +7572,70 @@
     "v17"
    ]
   }
+ ],
+ "categoriasSugeridas": [
+  {
+   "id": "cs-l1-1",
+   "lojaId": "l1",
+   "nome": "Mais vendidos",
+   "descricao": "Os que mais convertem. Ótimos para começar.",
+   "produtoIds": [
+    "l1-p1",
+    "l1-p2",
+    "l1-p3"
+   ]
+  },
+  {
+   "id": "cs-l1-2",
+   "lojaId": "l1",
+   "nome": "Lançamentos",
+   "descricao": "Novidades da loja para mostrar primeiro.",
+   "produtoIds": [
+    "l1-p4",
+    "l1-p5",
+    "l1-p6"
+   ]
+  },
+  {
+   "id": "cs-l2-1",
+   "lojaId": "l2",
+   "nome": "Mais vendidos",
+   "descricao": "Os que mais convertem. Ótimos para começar.",
+   "produtoIds": [
+    "l2-p1",
+    "l2-p2",
+    "l2-p3"
+   ]
+  },
+  {
+   "id": "cs-l2-2",
+   "lojaId": "l2",
+   "nome": "Lançamentos",
+   "descricao": "Novidades da loja para mostrar primeiro.",
+   "produtoIds": [
+    "l2-p4",
+    "l2-p5"
+   ]
+  },
+  {
+   "id": "cs-l3-1",
+   "lojaId": "l3",
+   "nome": "Mais vendidos",
+   "descricao": "Os que mais convertem. Ótimos para começar.",
+   "produtoIds": [
+    "l3-p1",
+    "l3-p2",
+    "l3-p3"
+   ]
+  },
+  {
+   "id": "cs-l3-2",
+   "lojaId": "l3",
+   "nome": "Lançamentos",
+   "descricao": "Novidades da loja para mostrar primeiro.",
+   "produtoIds": [
+    "l3-p4"
+   ]
+  }
  ]
 }
