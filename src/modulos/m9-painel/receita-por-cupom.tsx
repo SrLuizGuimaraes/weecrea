@@ -16,8 +16,8 @@ export function ReceitaPorCupom({ D, lojaId, f }: { D: DadosExemplo; lojaId: str
     .map((x, i) => ({ ...x, cor: CORES[i % CORES.length]! }));
   return (
     <Cartao titulo="Receita por cupom">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,260px)_1fr]">
-        <div className="space-y-4">
+      <div className="grid gap-8 2xl:grid-cols-[minmax(0,280px)_1fr]">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-1 2xl:content-start">
           <div>
             <p className="text-sm text-suave">Receita total da loja</p>
             <p className="text-2xl font-bold tabular-nums">{formatarReais(r.total)}</p>
@@ -30,7 +30,7 @@ export function ReceitaPorCupom({ D, lojaId, f }: { D: DadosExemplo; lojaId: str
             <p className={`text-xs ${r.variacao.influenciada.positiva ? 'text-sucesso' : 'text-perigo'}`}>{r.variacao.influenciada.texto} <span className="text-suave">{r.variacao.influenciada.detalhe}</span></p>
           </div>
           {fatias.length > 0 && (
-            <div className="pt-2">
+            <div className="sm:col-span-2 lg:col-span-1">
               <GraficoRosca fatias={fatias} centro={formatarReais(r.totalCupons)} legendaCentro="com cupom" />
               <ul className="mt-3 space-y-1.5 text-xs">
                 {fatias.map((x) => (
@@ -47,8 +47,8 @@ export function ReceitaPorCupom({ D, lojaId, f }: { D: DadosExemplo; lojaId: str
           vazio="Nenhum pedido com cupom no período.">
           {r.linhas.map((l) => (
             <tr key={l.codigo}>
-              <Td><span className="font-mono text-xs">{l.codigo}</span> {l.status && l.status !== 'ativo' && <EtiquetaStatus status={l.status} />}</Td>
-              <Td>{l.deCreator ? l.creator : <Etiqueta>Cupom da loja</Etiqueta>}</Td>
+              <Td><div className="flex flex-wrap items-center gap-2"><span className="font-mono text-xs">{l.codigo}</span>{l.status && l.status !== 'ativo' && <EtiquetaStatus status={l.status} />}</div></Td>
+              <Td className="whitespace-nowrap">{l.deCreator ? l.creator : <Etiqueta>Cupom da loja</Etiqueta>}</Td>
               <Td direita>{formatarReais(l.aprovado)}</Td>
               <Td direita>{l.percentual.toLocaleString('pt-BR')}%</Td>
               <Td direita>{l.pedidosAprovados}</Td>
