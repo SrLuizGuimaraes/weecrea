@@ -1,0 +1,17 @@
+/* Quadro 1920x1080 para gravar o vídeo. */
+html, body.video { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+.vtopo { position: absolute; left: 0; top: 0; width: 1920px; height: 84px; display: flex; align-items: center; gap: 22px; padding: 0 56px; border-bottom: 1px solid var(--c3); background: #fff; z-index: 40; }
+.vtopo img { height: 42px; } .vtopo .sec { background: var(--preto); color: #fff; padding: 7px 18px; border-radius: 99px; font-weight: 700; font-size: 20px; } .vtopo .sec:empty { display: none; } .vtopo .tit { font-size: 32px; letter-spacing: -.01em; }
+.cena { display: none; position: absolute; left: 0; top: 84px; width: 1920px; height: 996px; align-items: center; justify-content: center; }
+.cena.on { display: flex; }
+.cena .demo { width: 1620px; box-shadow: 0 16px 50px rgba(0,0,0,.14); }
+.cena .demo-barra { font-size: 20px; padding: 12px 20px; } .cena .demo-barra .pts i { width: 13px; height: 13px; } .cena .demo-barra button { display: none; }
+.cena .demo-leg { min-height: 96px; padding: 18px 28px; gap: 20px; } .cena .demo-leg .txt { font-size: 30px; line-height: 1.3; } .cena .demo-leg .num { font-size: 19px; min-width: 92px; padding: 6px 12px; } .cena .demo-leg .pontos i { width: 10px; height: 10px; } .cena .demo-leg .pontos i.f { width: 20px; }
+.cena.cheia { top: 0; height: 1080px; z-index: 50; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 160px; gap: 28px; }
+.cena.cheia.preta { background: var(--preto); color: #fff; } .cena.cheia.amarela { background: var(--amarelo); color: var(--preto); } .cena.cheia.clara { background: #fff; color: var(--preto); top: 84px; height: 996px; z-index: 5; }
+.cena.cheia h1 { font-size: 104px; line-height: 1.04; margin: 0; max-width: 16ch; } .cena.cheia h1 em { font-style: normal; color: var(--amarelo); }
+.cena.cheia.amarela h1 { font-size: 112px; } .cena .k { font-size: 24px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--preto); color: var(--amarelo); padding: 8px 20px; border-radius: 99px; }
+.logo-v { height: 92px; } .lns { display: grid; gap: 14px; max-width: 1300px; } .ln { font-size: 32px; line-height: 1.4; margin: 0; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; } .ln.on { opacity: 1; transform: none; } .cena.cheia.preta .ln { color: #d4d4d4; }
+.cena.amarela .lns .ln { font-size: 38px; font-weight: 600; }
+.cena .conta { width: 1500px; display: grid; gap: 18px; } .cena .conta .l { display: flex; justify-content: space-between; align-items: center; padding: 26px 40px; border-radius: 20px; background: var(--c1); border: 2px solid var(--c3); font-size: 40px; } .cena .conta .l b { font-size: 46px; } .cena .conta .l.t { background: var(--preto); color: #fff; border-color: var(--preto); } .cena .conta .l.t b { color: var(--amarelo); } .cena .conta .l.e { background: var(--pe-f); border-color: #fecaca; color: var(--pe); }
+.vbarra { position: absolute; left: 0; bottom: 0; width: 1920px; height: 8px; background: transparent; z-index: 99; } .vbarra i { display: block; height: 100%; width: 0; background: var(--amarelo); }

@@ -11,3 +11,5 @@ next-env.d.ts
 src/generated/
 .vercel
 .claude/
+# gerado no build (scripts/publicar-manuais.mjs)
+public/manual/

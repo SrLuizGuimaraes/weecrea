@@ -45,3 +45,4 @@ const slides = [
 export const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apresentação · WEECREA</title><link rel="icon" href="assets/logo-claro.svg"><link rel="stylesheet" href="assets/manual.css"><link rel="stylesheet" href="assets/apresentacao.css"></head><body data-apresentacao>
 <div class="palco" data-apresentacao>${slides.join('\n')}<div class="barra-p"></div><div class="ajuda">← → para navegar · F tela cheia</div><div class="nav"><span class="ctl"><button class="b-ant" aria-label="Anterior">‹</button><button class="b-prox" aria-label="Próximo">›</button></span><span class="cont"></span></div></div>
 <script src="assets/manual.js"></script><script src="assets/apresentacao.js"></script></body></html>`;
+export { ciclo };

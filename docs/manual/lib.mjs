@@ -68,9 +68,9 @@ export const atencao = (t) => `<div class="atencao"><span>${t}</span></div>`;
 export function pagina({ titulo, selo, h1, texto, chips, sumario, corpo, outro }) {
   const sum = sumario.map((g) => `<h4>${g.titulo}</h4>${g.itens.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}`).join('');
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo} · WEECREA</title><link rel="icon" href="assets/logo-claro.svg"><link rel="stylesheet" href="assets/manual.css"></head><body>
-<header class="topo"><div class="topo-in"><img src="assets/logo-claro.svg" alt="WEECREA"><span class="tag">${selo}</span><nav><a href="manual-usuario.html"${selo.includes('usuário') ? ' class="on"' : ''}>Manual do usuário</a><a href="manual-administrador.html"${selo.includes('administrador') ? ' class="on"' : ''}>Manual do administrador</a><a href="apresentacao.html">Apresentação</a></nav></div></header>
+<header class="topo"><div class="topo-in"><img src="assets/logo-claro.svg" alt="WEECREA"><span class="tag">${selo}</span><nav><a href="manual-usuario.html"${selo.includes('usuário') ? ' class="on"' : ''}>Manual do usuário</a><a href="manual-administrador.html"${selo.includes('administrador') ? ' class="on"' : ''}>Manual do administrador</a><a href="apresentacao.html">Apresentação</a><a href="video-apresentacao.html">Vídeo</a></nav></div></header>
 <section class="capa"><div class="capa-in"><div class="chips">${chips.map((c, i) => `<span class="chip${i === 0 ? ' am' : ''}">${c}</span>`).join('')}</div><h1>${h1}</h1><p>${texto}</p></div></section>
-<div class="layout"><nav class="sumario" aria-label="Sumário">${sum}</nav><main>${corpo}</main></div>
+<div class="layout${sumario.length ? '' : ' um'}">${sumario.length ? `<nav class="sumario" aria-label="Sumário">${sum}</nav>` : ''}<main>${corpo}</main></div>
 <footer class="rodape">WEECREA · Weethub Creators · ${outro}</footer>
 <script src="assets/manual.js"></script></body></html>`;
 }

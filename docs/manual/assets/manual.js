@@ -62,6 +62,8 @@
     }
     alvo(sel) { const e = $(sel, this.app); if (!e) console.warn('demo: não achei', sel); return e; }
     async passo(p, i, id) {
+      const t0 = performance.now();
+      if (this.aoPasso) this.aoPasso(i, p);
       if (p.fala) {
         this.leg.style.opacity = 0;
         await dorme(120);
@@ -107,7 +109,23 @@
       for (const s of [].concat(p.ativar || [])) this.alvo(s)?.classList.add('on');
       for (const s of [].concat(p.desativar || [])) this.alvo(s)?.classList.remove('on');
       for (const s of [].concat(p.destacar || [])) { const e = this.alvo(s); if (e) { e.classList.remove('dest-pulso'); void e.offsetWidth; e.classList.add('dest-pulso'); } }
-      await dorme(reduzido ? 200 : p.ms ?? 1100);
+      const falta = (p.minimo || 0) - (performance.now() - t0);
+      await dorme(Math.max(reduzido ? 200 : p.ms ?? 1100, falta));
+    }
+    /** Toca uma vez só (usado na gravação do vídeo). */
+    async tocarUma() {
+      const id = ++this.run;
+      this.tocando = true;
+      this.reiniciarTela();
+      this.pontos.querySelectorAll('i').forEach((i) => i.classList.remove('f'));
+      await dorme(500);
+      for (let i = 0; i < this.passos.length; i++) {
+        if (id !== this.run) return;
+        await this.passo(this.passos[i], i, id);
+        this.pontos.children[i]?.classList.add('f');
+      }
+      await dorme(900);
+      this.tocando = false;
     }
   }
 
