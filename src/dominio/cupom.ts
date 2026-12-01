@@ -20,3 +20,18 @@ export function gerarCodigoCupom(nomeCreator: string, descontoPct: number, codig
   for (let n = 2; existentes.has(codigo); n++) codigo = `${base}${n}${descontoPct}`;
   return codigo;
 }
+
+const semBarraFinal = (t: string) => { let r = t.trim(); while (r.endsWith('/')) r = r.slice(0, -1); return r; };
+
+/** Endereço da loja na Nuvemshop (https, sem barra no fim), a partir do que a API /store devolve. */
+export function enderecoDaLoja(store: { url_with_protocol?: string | null; original_domain?: string | null; domains?: string[] | null }): string | undefined {
+  const limpo = semBarraFinal(String(store.url_with_protocol || store.domains?.[0] || store.original_domain || ''));
+  if (!limpo) return undefined;
+  return limpo.toLowerCase().startsWith('http://') || limpo.toLowerCase().startsWith('https://') ? limpo : `https://${limpo}`;
+}
+
+/** Link que aplica o cupom sozinho para quem clicar (formato da Nuvemshop: /discount/CODIGO). */
+export function linkDoCupom(enderecoLoja: string | null | undefined, codigo: string): string | undefined {
+  if (!enderecoLoja || !codigo) return undefined;
+  return `${semBarraFinal(enderecoLoja)}/discount/${encodeURIComponent(codigo.trim())}`;
+}

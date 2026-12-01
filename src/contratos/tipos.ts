@@ -21,7 +21,7 @@ export interface CriteriosAprovacao {
 export interface Loja {
   id: string; nome: string; slug: string;
   status: 'implantacao' | 'ativa' | 'suspensa' | 'cancelada';
-  nuvemshopStoreId?: number; nuvemshopConectada: boolean;
+  nuvemshopStoreId?: number; nuvemshopConectada: boolean; nuvemshopUrl?: string;
   comissaoPadraoBps: Bps; cupomDescontoPct: number; retencaoDias: number; // padrão 7
   criterios: CriteriosAprovacao;
   paginaCadastro: { titulo: string; texto: string; aberta: boolean };

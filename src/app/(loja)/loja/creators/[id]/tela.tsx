@@ -7,6 +7,7 @@ import { BotaoCopiar } from '@/componentes/em-breve';
 import { Aviso } from '@/componentes';
 import { BotoesDecisao } from '@/modulos/m7-aprovacao/botoes';
 import { useDados } from '@/lib/dados-reais-cliente';
+import { linkDoCupom } from '@/dominio/cupom';
 import { formatarReais } from '@/dominio/dinheiro';
 import { formatarNumero } from '@/lib/demo/util';
 import { perfilNaLoja } from '@/modulos/m7-aprovacao/dados';
@@ -18,6 +19,7 @@ export function TelaPerfilCreator({ lojaId, id }: { lojaId: string; id: string }
   const p = perfilNaLoja(D, lojaId, id);
   if (!p) return <Aviso tom="perigo">Creator não encontrado nesta loja.</Aviso>;
   const c = p.creator;
+  const link = p.cupom ? linkDoCupom(D.lojas.find((l) => l.id === lojaId)?.nuvemshopUrl, p.cupom.codigo) : undefined;
   const pendente = p.afiliacao.status === 'pendente';
   return (
     <>
@@ -62,6 +64,18 @@ export function TelaPerfilCreator({ lojaId, id }: { lojaId: string; id: string }
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-lg">{p.cupom.codigo}</span>
                 <div className="flex items-center gap-2"><EtiquetaStatus status={p.cupom.status} /><BotaoCopiar texto={p.cupom.codigo} rotulo="Cupom" /></div>
+              </div>
+              <div className="mt-4 border-t border-borda pt-3 text-sm">
+                <p className="font-semibold">Link do cupom na Nuvemshop</p>
+                {link ? (
+                  <>
+                    <p className="mt-1 text-suave">Quem abrir este link já entra na loja com o cupom aplicado.</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <a href={link} target="_blank" rel="noreferrer" className="break-all underline">{link}</a>
+                      <BotaoCopiar texto={link} rotulo="Copiar link" />
+                    </div>
+                  </>
+                ) : <p className="mt-1 text-suave">O link aparece assim que a loja estiver conectada à Nuvemshop.</p>}
               </div>
             </Cartao>
           )}

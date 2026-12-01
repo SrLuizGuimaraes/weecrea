@@ -4,6 +4,7 @@ import { cifrar, decifrar } from '@/lib/cripto';
 import { db } from '@/lib/db';
 import { urlDoApp } from '@/lib/link-senha';
 import { ClienteNuvemshop, ErroNuvemshop } from './cliente';
+import { enderecoDaLoja } from '@/dominio/cupom';
 import { mapearProduto, type ProdutoApi } from './produto-mapa';
 
 /** Cliente autenticado da loja. Lança erro claro se ela não estiver conectada. */
@@ -27,6 +28,16 @@ export async function limparConexao(lojaId: string) {
   await db.loja.update({ where: { id: lojaId }, data: { nuvemshopConectada: false, nuvemshopTokenCifrado: null } });
 }
 
+/** Guarda o endereço da loja (GET /store) para montar o link do cupom. Não derruba quem chamou se falhar. */
+export async function atualizarEnderecoDaLoja(lojaId: string) {
+  try {
+    const cliente = await clienteDaLoja(lojaId);
+    const store = await cliente.get<{ url_with_protocol?: string; original_domain?: string; domains?: string[] }>('/store');
+    const url = enderecoDaLoja(store);
+    if (url) await db.loja.update({ where: { id: lojaId }, data: { nuvemshopUrl: url } });
+  } catch (e) { console.error('[nuvemshop] endereço da loja', e); }
+}
+
 // ---------- Produtos ----------
 
 export async function gravarProduto(lojaId: string, p: ProdutoApi) {
@@ -40,6 +51,7 @@ export async function gravarProduto(lojaId: string, p: ProdutoApi) {
 /** Importa todos os produtos (pode ser chamado de novo para atualizar). Devolve quantos foram gravados. */
 export async function sincronizarProdutos(lojaId: string): Promise<number> {
   const cliente = await clienteDaLoja(lojaId);
+  await atualizarEnderecoDaLoja(lojaId);
   let n = 0;
   for await (const lote of cliente.paginas<ProdutoApi>('/products', { fields: 'id,name,categories,images,variants' })) {
     for (const p of lote) { await gravarProduto(lojaId, p); n += 1; }

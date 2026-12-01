@@ -5,6 +5,7 @@ import { Trophy } from 'lucide-react';
 import { BotaoLink, CabecalhoPagina, Cartao, CartaoIndicador, Chip, EtiquetaStatus, Vazio } from '@/componentes';
 import { BotaoCopiar } from '@/componentes/em-breve';
 import { BarraProgresso } from '@/componentes/progresso';
+import { linkDoCupom } from '@/dominio/cupom';
 import { bpsParaTexto, formatarReais } from '@/dominio/dinheiro';
 import { useDemo } from '@/lib/demo/estado';
 import { formatarData } from '@/lib/datas';
@@ -14,6 +15,7 @@ export function TelaInicio({ creatorId, nome, lojaId }: { creatorId: string; nom
   const { D } = useDemo();
   const d = inicioDoCreator(D, creatorId, lojaId);
   const primeiro = nome.split(' ')[0];
+  const link = d.cupom ? linkDoCupom(d.loja?.nuvemshopUrl, d.cupom.codigo) : undefined;
   if (!d.loja) {
     return (<><CabecalhoPagina titulo={`Olá, ${primeiro}`} /><Vazio titulo="Você ainda não está em nenhuma loja">Quando uma loja aprovar o seu cadastro, ela aparece aqui.</Vazio></>);
   }
@@ -25,13 +27,19 @@ export function TelaInicio({ creatorId, nome, lojaId }: { creatorId: string; nom
       )}
 
       {d.cupom && (
-        <div className="mb-6 flex flex-col gap-3 rounded-cartao border-2 border-dashed border-destaque bg-destaque-fraco p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-cartao border-2 border-dashed border-destaque bg-destaque-fraco p-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div>
             <p className="text-xs text-suave">Seu cupom em {d.loja.nome}</p>
             <p className="text-3xl font-bold tracking-wider text-destaque-tinta">{d.cupom.codigo}</p>
             <p className="text-xs text-suave">{d.loja.cupomDescontoPct}% de desconto para quem comprar</p>
           </div>
           <div className="flex items-center gap-2"><EtiquetaStatus status={d.cupom.status} /><BotaoCopiar texto={d.cupom.codigo} rotulo="Copiar cupom" /></div>
+          {link && (
+            <div className="w-full border-t border-dashed border-destaque pt-3 sm:order-last">
+              <p className="text-xs text-suave">Link do seu cupom: quem abrir já entra na loja com o desconto aplicado</p>
+              <div className="mt-1 flex flex-wrap items-center gap-2"><a href={link} target="_blank" rel="noreferrer" className="break-all text-sm underline">{link}</a><BotaoCopiar texto={link} rotulo="Copiar link" /></div>
+            </div>
+          )}
         </div>
       )}
 

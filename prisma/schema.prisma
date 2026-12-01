@@ -68,6 +68,7 @@ model Loja {
   status                StatusLoja @default(implantacao)
   nuvemshopStoreId      Int?       @unique // uma loja Nuvemshop só se liga a uma loja nossa
   nuvemshopConectada    Boolean    @default(false)
+  nuvemshopUrl          String? // endereço da loja (ex.: https://minhaloja.com.br), para o link do cupom
   nuvemshopTokenCifrado String? // cifrado com CRIPTO_CHAVE (src/lib/cripto.ts)
   comissaoPadraoBps     Int        @default(1000)
   cupomDescontoPct      Int        @default(10)

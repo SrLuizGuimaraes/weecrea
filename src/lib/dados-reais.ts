@@ -16,7 +16,7 @@ const opc = <T>(v: T | null | undefined) => (v === null ? undefined : v);
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const mapLoja = (l: any): Loja => ({
-  id: l.id, nome: l.nome, slug: l.slug, status: l.status, nuvemshopStoreId: opc(l.nuvemshopStoreId),
+  id: l.id, nome: l.nome, slug: l.slug, status: l.status, nuvemshopStoreId: opc(l.nuvemshopStoreId), nuvemshopUrl: opc(l.nuvemshopUrl),
   nuvemshopConectada: l.nuvemshopConectada, comissaoPadraoBps: l.comissaoPadraoBps, cupomDescontoPct: l.cupomDescontoPct,
   retencaoDias: l.retencaoDias,
   criterios: {
