@@ -25,3 +25,25 @@ describe('R-19 gerarCodigoCupom', () => {
     expect(gerarCodigoCupom('123', 10, [])).toBe('CREATOR10');
   });
 });
+
+import { enderecoDaLoja, linkDoCupom } from './cupom';
+describe('link do cupom (Nuvemshop)', () => {
+  it('monta /discount/CODIGO sem barra duplicada', () => {
+    expect(linkDoCupom('https://tothstore.com.br', 'OO3TQH')).toBe('https://tothstore.com.br/discount/OO3TQH');
+    expect(linkDoCupom('https://tothstore.com.br/', 'MARINA10')).toBe('https://tothstore.com.br/discount/MARINA10');
+  });
+  it('sem endereço da loja ou sem código, não há link', () => {
+    expect(linkDoCupom(undefined, 'MARINA10')).toBeUndefined();
+    expect(linkDoCupom(null, 'MARINA10')).toBeUndefined();
+    expect(linkDoCupom('https://x.com', '')).toBeUndefined();
+  });
+  it('protege o código na URL', () => {
+    expect(linkDoCupom('https://x.com', 'A B/C')).toBe('https://x.com/discount/A%20B%2FC');
+  });
+  it('lê o endereço do /store da Nuvemshop', () => {
+    expect(enderecoDaLoja({ url_with_protocol: 'https://loja.com.br/' })).toBe('https://loja.com.br');
+    expect(enderecoDaLoja({ domains: ['loja.com.br'], original_domain: 'loja.mitiendanube.com' })).toBe('https://loja.com.br');
+    expect(enderecoDaLoja({ original_domain: 'loja.lojavirtualnuvem.com.br' })).toBe('https://loja.lojavirtualnuvem.com.br');
+    expect(enderecoDaLoja({})).toBeUndefined();
+  });
+});

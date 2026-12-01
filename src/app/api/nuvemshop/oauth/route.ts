@@ -8,7 +8,7 @@ import { usuarioAtual } from '@/lib/acesso';
 import { db } from '@/lib/db';
 import { importarPedidos } from '@/modulos/m4-vendas/pedidos-db';
 import { criarState, lerState, trocarCodigoPorToken, urlDeAutorizacao } from '@/modulos/m3-nuvemshop/oauth';
-import { registrarWebhooks, salvarConexao, sincronizarProdutos } from '@/modulos/m3-nuvemshop/loja-nuvemshop';
+import { atualizarEnderecoDaLoja, registrarWebhooks, salvarConexao, sincronizarProdutos } from '@/modulos/m3-nuvemshop/loja-nuvemshop';
 import { criarCupomNaLoja } from '@/modulos/m3-nuvemshop/cupons-db';
 import { urlDoApp } from '@/lib/link-senha';
 
@@ -44,6 +44,7 @@ export async function GET(req: Request) {
 
   // O resto demora (várias chamadas à API): roda depois de responder.
   after(async () => {
+    await atualizarEnderecoDaLoja(lojaId);
     try { await registrarWebhooks(lojaId); } catch (e) { console.error('[nuvemshop] webhooks', e); }
     try { await sincronizarProdutos(lojaId); } catch (e) { console.error('[nuvemshop] produtos', e); }
     try {

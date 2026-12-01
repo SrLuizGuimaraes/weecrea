@@ -63,19 +63,19 @@ function criterios(p: Partial<Loja['criterios']> = {}): Loja['criterios'] {
 const lojas: Loja[] = [
   {
     id: 'l1', nome: 'Ateliê Jabuticaba', slug: 'atelie-jabuticaba', status: 'ativa',
-    nuvemshopStoreId: 5100001, nuvemshopConectada: true, comissaoPadraoBps: 1000, cupomDescontoPct: 10, retencaoDias: 7,
+    nuvemshopStoreId: 5100001, nuvemshopUrl: 'https://www.ateliejabuticaba.com.br', nuvemshopConectada: true, comissaoPadraoBps: 1000, cupomDescontoPct: 10, retencaoDias: 7,
     criterios: criterios({ aprovacaoAutomatica: true, seguidoresMin: 5000, engajamentoMinBps: 200, segmentosAceitos: ['Moda', 'Lifestyle'] }),
     paginaCadastro: { titulo: 'Crie com o Ateliê Jabuticaba', texto: 'Roupas de linho feitas à mão em Minas. Ganhe comissão em cada venda com o seu cupom.', aberta: true },
   },
   {
     id: 'l2', nome: 'Casa Ipê', slug: 'casa-ipe', status: 'ativa',
-    nuvemshopStoreId: 5100002, nuvemshopConectada: true, comissaoPadraoBps: 800, cupomDescontoPct: 15, retencaoDias: 7,
+    nuvemshopStoreId: 5100002, nuvemshopUrl: 'https://www.casaipe.com.br', nuvemshopConectada: true, comissaoPadraoBps: 800, cupomDescontoPct: 15, retencaoDias: 7,
     criterios: criterios({ seguidoresMin: 3000, segmentosAceitos: ['Casa', 'Decoração', 'Lifestyle'] }),
     paginaCadastro: { titulo: 'Creators da Casa Ipê', texto: 'Decoração brasileira para a casa toda.', aberta: true },
   },
   {
     id: 'l3', nome: 'Bela Raiz Cosméticos', slug: 'bela-raiz', status: 'implantacao',
-    nuvemshopStoreId: 5100003, nuvemshopConectada: true, comissaoPadraoBps: 1200, cupomDescontoPct: 10, retencaoDias: 14,
+    nuvemshopStoreId: 5100003, nuvemshopUrl: 'https://www.belaraiz.com.br', nuvemshopConectada: true, comissaoPadraoBps: 1200, cupomDescontoPct: 10, retencaoDias: 14,
     criterios: criterios({ aprovacaoAutomatica: true, seguidoresMin: 10000, redesAceitas: ['tiktok'] }),
     paginaCadastro: { titulo: 'Bela Raiz Creators', texto: 'Cosméticos naturais e veganos.', aberta: false },
   },

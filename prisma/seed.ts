@@ -30,7 +30,7 @@ async function main() {
   await db.loja.createMany({
     skipDuplicates: true,
     data: d.lojas.map((l) => ({
-      id: l.id, nome: l.nome, slug: l.slug, status: l.status, nuvemshopStoreId: l.nuvemshopStoreId ?? null,
+      id: l.id, nome: l.nome, slug: l.slug, status: l.status, nuvemshopStoreId: l.nuvemshopStoreId ?? null, nuvemshopUrl: l.nuvemshopUrl ?? null,
       nuvemshopConectada: l.nuvemshopConectada, comissaoPadraoBps: l.comissaoPadraoBps,
       cupomDescontoPct: l.cupomDescontoPct, retencaoDias: l.retencaoDias,
       aprovacaoAutomatica: l.criterios.aprovacaoAutomatica, seguidoresMin: l.criterios.seguidoresMin,
@@ -39,6 +39,8 @@ async function main() {
       paginaTitulo: l.paginaCadastro.titulo, paginaTexto: l.paginaCadastro.texto, paginaAberta: l.paginaCadastro.aberta,
     })),
   });
+  // Bancos que já tinham as lojas de exemplo: preenche o endereço só onde está vazio (não mexe no que a loja conectou).
+  for (const l of d.lojas) if (l.nuvemshopUrl) await db.loja.updateMany({ where: { id: l.id, nuvemshopUrl: null }, data: { nuvemshopUrl: l.nuvemshopUrl } });
   await db.usuario.createMany({
     skipDuplicates: true,
     data: d.usuarios.map((u) => ({ id: u.id, email: u.email, nome: u.nome, perfil: u.perfil, lojaId: u.lojaId ?? null, senhaHash })),
