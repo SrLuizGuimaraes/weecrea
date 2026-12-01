@@ -151,3 +151,7 @@ table.m-t { width: 100%; border-collapse: collapse; } .m-t th { text-align: left
 @media print { .topo, .sumario, .demo-barra button { display: none; } .layout { display: block; } .func { break-inside: avoid; } }
 .demo .off:not(.tela):not(.pop):not(.m-fundo) { display: none; }
 @media (max-width: 600px) { .demo-leg .pontos { display: none; } .demo-leg .txt { font-size: 13.5px; } .demo-leg .num { min-width: 44px; } }
+
+.layout.um { grid-template-columns: minmax(0, 1fr); }
+.hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0; } .hub a { text-decoration: none; border: 1px solid var(--c3); border-radius: 14px; padding: 22px; background: var(--c1); display: grid; gap: 6px; transition: .2s; } .hub a:hover { border-color: var(--preto); box-shadow: 0 0 0 3px var(--amarelo); } .hub b { font-size: 20px; } .hub span { color: var(--t2); font-size: 15px; } .hub i { font-style: normal; font-size: 30px; }
+.video-wrap { margin: 24px 0; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 12px 40px rgba(0,0,0,.2); } .video-wrap video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }

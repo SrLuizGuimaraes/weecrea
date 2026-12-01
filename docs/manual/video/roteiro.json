@@ -1,0 +1,642 @@
+[
+ {
+  "k": "c0-1",
+  "texto": "Esta é a WEECREA, a plataforma que liga a sua loja da Nuvemshop a creators de conteúdo."
+ },
+ {
+  "k": "c0-2",
+  "texto": "Cada creator ganha um cupom, envia vídeos, e o sistema calcula sozinho a comissão de cada venda."
+ },
+ {
+  "k": "c0-3",
+  "texto": "Vamos ver, passo a passo, tudo o que o sistema faz."
+ },
+ {
+  "k": "c1-i",
+  "texto": "Primeiro, uma visão geral: o caminho completo de uma campanha."
+ },
+ {
+  "k": "c1-1",
+  "texto": "A loja divulga o link ou o QR code de convite."
+ },
+ {
+  "k": "c1-2",
+  "texto": "O creator se cadastra em poucos segundos."
+ },
+ {
+  "k": "c1-3",
+  "texto": "Se cumpre os critérios da loja, é aprovado na hora. Se não, vai para a análise."
+ },
+ {
+  "k": "c1-4",
+  "texto": "O sistema cria o cupom do creator direto na Nuvemshop."
+ },
+ {
+  "k": "c1-5",
+  "texto": "O creator envia os vídeos; a loja aprova e baixa."
+ },
+ {
+  "k": "c1-6",
+  "texto": "Cada compra com o cupom entra no painel."
+ },
+ {
+  "k": "c1-7",
+  "texto": "A comissão é calculada, retida pelo prazo combinado e liberada para pagamento."
+ },
+ {
+  "k": "c2-1",
+  "texto": "Começando pela loja."
+ },
+ {
+  "k": "c3-i",
+  "texto": "Para começar, vamos entrar no sistema."
+ },
+ {
+  "k": "c3-1",
+  "texto": "Abra o endereço do sistema. A primeira tela pede e-mail e senha."
+ },
+ {
+  "k": "c3-2",
+  "texto": "Clique no campo E-mail e digite o e-mail do seu cadastro."
+ },
+ {
+  "k": "c3-3",
+  "texto": "Depois a senha. Ela fica escondida enquanto você digita."
+ },
+ {
+  "k": "c3-4",
+  "texto": "Clique em Entrar. O sistema abre a área do seu perfil: aqui, a área da loja."
+ },
+ {
+  "k": "c4-i",
+  "texto": "O primeiro passo da loja é conectar a Nuvemshop."
+ },
+ {
+  "k": "c4-1",
+  "texto": "Entre em Conexões, no menu. Ali você liga a loja da Nuvemshop ao WEECREA."
+ },
+ {
+  "k": "c4-2",
+  "texto": "Clique em Conectar Nuvemshop. Você vai para a página da Nuvemshop."
+ },
+ {
+  "k": "c4-3",
+  "texto": "Na Nuvemshop, clique em Autorizar para liberar o acesso a produtos, pedidos e cupons."
+ },
+ {
+  "k": "c4-4",
+  "texto": "Pronto: voltou ao WEECREA, já conectado. Os produtos e os pedidos dos últimos 90 dias são trazidos sozinhos."
+ },
+ {
+  "k": "c5-i",
+  "texto": "Em seguida, os produtos e os cupons."
+ },
+ {
+  "k": "c5-1",
+  "texto": "Em Produtos, o botão Sincronizar produtos busca na Nuvemshop o que for novo."
+ },
+ {
+  "k": "c5-2",
+  "texto": "Clique e aguarde alguns segundos: os produtos novos entram na lista."
+ },
+ {
+  "k": "c5-3",
+  "texto": "Abra a aba Cupons. Cada creator aprovado ganha um cupom criado direto na sua loja."
+ },
+ {
+  "k": "c5-4",
+  "texto": "Para suspender um cupom sem apagar, clique em Pausar. Ele deixa de valer na loja e dá para Reativar depois."
+ },
+ {
+  "k": "c5-5",
+  "texto": "Se um cupom aparecer como Erro na loja, clique em Tentar de novo. O motivo do erro aparece ao lado."
+ },
+ {
+  "k": "c6-i",
+  "texto": "Agora, as configurações: critérios de aprovação e o link de convite."
+ },
+ {
+  "k": "c6-1",
+  "texto": "Em Configurações você decide quem pode entrar. Comece pelos critérios mínimos."
+ },
+ {
+  "k": "c6-2",
+  "texto": "Seguidores mínimos: quem tiver menos que isso não passa na aprovação automática."
+ },
+ {
+  "k": "c6-3",
+  "texto": "Engajamento mínimo, em porcentagem. Deixe vazio se não quiser exigir."
+ },
+ {
+  "k": "c6-4",
+  "texto": "Ligue a Aprovação automática: quem cumprir os critérios entra na hora. Os outros caem na fila para você analisar."
+ },
+ {
+  "k": "c6-5",
+  "texto": "Em Página de cadastro, veja o link e o QR code de convite que você divulga para os creators."
+ },
+ {
+  "k": "c6-6",
+  "texto": "Clique em Copiar link e mande por Instagram, WhatsApp ou e-mail."
+ },
+ {
+  "k": "c7-i",
+  "texto": "Chegou a hora de aprovar creators."
+ },
+ {
+  "k": "c7-1",
+  "texto": "Em Creators, a aba Aprovação lista quem se cadastrou. Cada linha mostra seguidores, engajamento e se bate os critérios."
+ },
+ {
+  "k": "c7-2",
+  "texto": "A Ana cumpre todos os critérios. Se a aprovação automática estiver desligada, é você quem decide."
+ },
+ {
+  "k": "c7-3",
+  "texto": "Clique em Aprovar. O sistema cria o cupom dela na Nuvemshop e avisa o creator por e-mail."
+ },
+ {
+  "k": "c7-4",
+  "texto": "Na aba Ativos ela já aparece, com o cupom pronto para divulgar."
+ },
+ {
+  "k": "c8-i",
+  "texto": "Vamos criar uma campanha."
+ },
+ {
+  "k": "c8-1",
+  "texto": "Entre em Campanhas e clique em Nova campanha."
+ },
+ {
+  "k": "c8-2",
+  "texto": "Clique em Nova campanha."
+ },
+ {
+  "k": "c8-3",
+  "texto": "Dê um nome que o creator reconheça."
+ },
+ {
+  "k": "c8-4",
+  "texto": "Defina a comissão: o percentual sobre cada venda feita com o cupom do creator."
+ },
+ {
+  "k": "c8-5",
+  "texto": "Escolha os produtos da campanha. Sem escolher nenhum, vale para todos."
+ },
+ {
+  "k": "c8-6",
+  "texto": "O briefing é o que o creator vai ler: o que mostrar, o tom, marcações e o que evitar."
+ },
+ {
+  "k": "c8-7",
+  "texto": "Clique em Salvar. A campanha começa na data de início e aparece em Ativas."
+ },
+ {
+  "k": "c9-i",
+  "texto": "E convidar os creators para ela."
+ },
+ {
+  "k": "c9-1",
+  "texto": "Abra a campanha. Na parte de baixo, marque quem você quer convidar entre os creators já aprovados."
+ },
+ {
+  "k": "c9-2",
+  "texto": "Marque a Marina."
+ },
+ {
+  "k": "c9-3",
+  "texto": "E a Ana. Cada um recebe um convite por e-mail e vê a campanha na área dele."
+ },
+ {
+  "k": "c9-4",
+  "texto": "Clique em Enviar convites. O creator só começa a valer na campanha depois que aceitar."
+ },
+ {
+  "k": "c10-i",
+  "texto": "Os benefícios premiam quem vende mais."
+ },
+ {
+  "k": "c10-1",
+  "texto": "Benefícios são prêmios para quem vende mais: você os cadastra uma vez e usa em qualquer campanha."
+ },
+ {
+  "k": "c10-2",
+  "texto": "Em Campanhas, aba Benefícios, clique em Novo benefício."
+ },
+ {
+  "k": "c10-3",
+  "texto": "Dê um nome."
+ },
+ {
+  "k": "c10-4",
+  "texto": "Escolha o prêmio. Aqui, somar pontos de comissão a quem bater a meta."
+ },
+ {
+  "k": "c10-5",
+  "texto": "Clique em Criar benefício. Depois é só marcá-lo ao montar uma campanha."
+ },
+ {
+  "k": "c11-i",
+  "texto": "A biblioteca reúne todos os vídeos enviados pelos creators."
+ },
+ {
+  "k": "c11-1",
+  "texto": "A Biblioteca reúne todos os vídeos recebidos. Use os filtros por status, rede, campanha, tag e creator."
+ },
+ {
+  "k": "c11-2",
+  "texto": "Marque os vídeos que quer analisar."
+ },
+ {
+  "k": "c11-3",
+  "texto": "Você pode marcar vários de uma vez."
+ },
+ {
+  "k": "c11-4",
+  "texto": "Aprovar selecionados libera o uso dos vídeos nos seus anúncios e na sua loja."
+ },
+ {
+  "k": "c11-5",
+  "texto": "Para recusar, clique em Reprovar. É obrigatório dizer o que precisa mudar: o creator recebe o motivo."
+ },
+ {
+  "k": "c11-6",
+  "texto": "Escreva de forma clara e gentil."
+ },
+ {
+  "k": "c11-7",
+  "texto": "Confirme. O vídeo fica Reprovado e o creator pode enviar outro."
+ },
+ {
+  "k": "c11-8",
+  "texto": "Baixar .zip leva os vídeos marcados (ou todos) de uma vez para o seu computador."
+ },
+ {
+  "k": "c12-i",
+  "texto": "O painel mostra os resultados das vendas."
+ },
+ {
+  "k": "c12-1",
+  "texto": "O Painel é a primeira tela da loja. No alto, os números do período que você escolher (De e Até)."
+ },
+ {
+  "k": "c12-2",
+  "texto": "O gráfico mostra quanto cada creator vendeu."
+ },
+ {
+  "k": "c12-3",
+  "texto": "O ranking mostra quem mais vende. Embaixo, ainda estão os produtos mais vendidos e o mapa de creators por estado."
+ },
+ {
+  "k": "c13-i",
+  "texto": "E o financeiro cuida do pagamento das comissões."
+ },
+ {
+  "k": "c13-1",
+  "texto": "Em Financeiro, a Carteira de creators mostra o que cada um tem em retenção e o que já está liberado para pagar."
+ },
+ {
+  "k": "c13-2",
+  "texto": "Faça o Pix ou a transferência por fora, no seu banco. Depois clique em Pagar para registrar aqui."
+ },
+ {
+  "k": "c13-3",
+  "texto": "Informe a forma, a data e, se quiser, anexe o comprovante."
+ },
+ {
+  "k": "c13-4",
+  "texto": "Confirme. O saldo do creator zera e o pagamento entra no extrato."
+ },
+ {
+  "k": "c14-1",
+  "texto": "Agora, a visão do creator."
+ },
+ {
+  "k": "c15-i",
+  "texto": "Tudo começa pelo cadastro, feito pelo link ou pelo QR code da loja."
+ },
+ {
+  "k": "c15-1",
+  "texto": "O creator chega pelo link ou pelo QR code que a loja divulgou. Não precisa instalar nada."
+ },
+ {
+  "k": "c15-2",
+  "texto": "Ele preenche o nome..."
+ },
+ {
+  "k": "c15-3",
+  "texto": "...o e-mail..."
+ },
+ {
+  "k": "c15-4",
+  "texto": "...o Instagram e quantos seguidores tem."
+ },
+ {
+  "k": "c15-6",
+  "texto": "Quero participar. Se ele cumprir os critérios da loja, é aprovado na hora."
+ },
+ {
+  "k": "c15-7",
+  "texto": "Se não cumprir, o cadastro fica em análise e a loja decide depois. Em ambos os casos o creator recebe um e-mail."
+ },
+ {
+  "k": "c16-i",
+  "texto": "A tela inicial resume as vendas e o cupom do creator."
+ },
+ {
+  "k": "c16-1",
+  "texto": "O Início mostra, de relance, quanto você vendeu e ganhou neste mês e em que posição está entre os creators da loja."
+ },
+ {
+  "k": "c16-2",
+  "texto": "Copiar cupom: é o código que você divulga nos seus vídeos e stories."
+ },
+ {
+  "k": "c16-3",
+  "texto": "A barra mostra o quanto falta para bater a meta de cada campanha."
+ },
+ {
+  "k": "c17-i",
+  "texto": "Para valer, o creator precisa aceitar a campanha."
+ },
+ {
+  "k": "c17-1",
+  "texto": "Quando uma loja convida você, o convite chega por e-mail e aparece em Campanhas."
+ },
+ {
+  "k": "c17-2",
+  "texto": "Leia o briefing com calma: ele diz o que mostrar, o tom e o que evitar."
+ },
+ {
+  "k": "c17-3",
+  "texto": "Marque que leu e concorda com as regras."
+ },
+ {
+  "k": "c17-4",
+  "texto": "Clique em Aceitar campanha. Só as vendas feitas depois do aceite contam para você."
+ },
+ {
+  "k": "c18-i",
+  "texto": "Depois, ele envia os vídeos."
+ },
+ {
+  "k": "c18-1",
+  "texto": "Em Conteúdos, clique em Enviar vídeo."
+ },
+ {
+  "k": "c18-2",
+  "texto": "Escolha a campanha e a rede social onde publicou."
+ },
+ {
+  "k": "c18-3",
+  "texto": "Cole o link da publicação (ou envie o arquivo do vídeo)."
+ },
+ {
+  "k": "c18-4",
+  "texto": "Clique em Enviar vídeo. A loja analisa e você vê o estado: Em análise, Aprovado ou Reprovado."
+ },
+ {
+  "k": "c18-5",
+  "texto": "Depois de publicar, volte e use Métricas para informar views, curtidas e comentários. Isso ajuda a loja a ver o resultado."
+ },
+ {
+  "k": "c19-i",
+  "texto": "No financeiro, o creator acompanha o que vai receber."
+ },
+ {
+  "k": "c19-1",
+  "texto": "Em Financeiro, \"Em retenção\" é o que ainda está no prazo de segurança. \"A receber\" já foi liberado e a loja vai pagar."
+ },
+ {
+  "k": "c19-2",
+  "texto": "Preencha seus dados para receber: nome, CPF e a chave Pix."
+ },
+ {
+  "k": "c19-4",
+  "texto": "A chave Pix é para onde a loja manda o seu dinheiro."
+ },
+ {
+  "k": "c19-5",
+  "texto": "Salve. Seus dados ficam guardados com segurança."
+ },
+ {
+  "k": "c20-i",
+  "texto": "O marketplace mostra outras lojas que procuram creators."
+ },
+ {
+  "k": "c20-1",
+  "texto": "No Marketplace você descobre outras lojas que aceitam creators, com a comissão de cada uma."
+ },
+ {
+  "k": "c20-2",
+  "texto": "Clique em Quero participar e envie a sua candidatura."
+ },
+ {
+  "k": "c20-3",
+  "texto": "A loja analisa pelos critérios dela. Se aprovar, você ganha um cupom daquela loja."
+ },
+ {
+  "k": "c21-i",
+  "texto": "E o perfil guarda os dados do creator."
+ },
+ {
+  "k": "c21-1",
+  "texto": "Mantenha os seguidores atualizados: as lojas usam isso nos critérios de aprovação."
+ },
+ {
+  "k": "c21-2",
+  "texto": "Clique em Salvar perfil."
+ },
+ {
+  "k": "c22-1",
+  "texto": "Por fim, a administração da plataforma, feita pela Weethub."
+ },
+ {
+  "k": "c23-i",
+  "texto": "Este é o painel geral, com todas as empresas."
+ },
+ {
+  "k": "c23-1",
+  "texto": "Ao entrar com o acesso Weethub, você cai no Painel: o retrato de toda a plataforma."
+ },
+ {
+  "k": "c23-2",
+  "texto": "No alto, quantas empresas, quantos creators, quanto as empresas venderam com creators e a receita mensal estimada da Weethub."
+ },
+ {
+  "k": "c23-3",
+  "texto": "Embaixo, as vendas de cada empresa lado a lado. Serve para saber onde agir primeiro."
+ },
+ {
+  "k": "c24-i",
+  "texto": "Veja como cadastrar uma nova empresa cliente."
+ },
+ {
+  "k": "c24-1",
+  "texto": "Em Empresas ficam todas as lojas clientes. Para cadastrar uma nova, clique em Nova empresa."
+ },
+ {
+  "k": "c24-2",
+  "texto": "Informe o nome da loja."
+ },
+ {
+  "k": "c24-3",
+  "texto": "O slug vira o endereço da página de cadastro de creators: /c/doce-lar. Use letras minúsculas e hífen."
+ },
+ {
+  "k": "c24-4",
+  "texto": "Nome e e-mail de quem vai administrar a loja."
+ },
+ {
+  "k": "c24-6",
+  "texto": "Clique em Criar e convidar. A empresa nasce em Implantação e o dono recebe um e-mail para criar a senha."
+ },
+ {
+  "k": "c25-i",
+  "texto": "Cada empresa pode ser acompanhada em detalhe."
+ },
+ {
+  "k": "c25-1",
+  "texto": "Clique em uma empresa para ver o detalhe: campanhas, creators, vendas, vídeos e se a Nuvemshop está conectada."
+ },
+ {
+  "k": "c25-2",
+  "texto": "O Status da empresa controla o acesso: Implantação (configurando), Ativa (em uso) ou Suspensa."
+ },
+ {
+  "k": "c25-3",
+  "texto": "Clique em Salvar para registrar a mudança."
+ },
+ {
+  "k": "c25-4",
+  "texto": "Ver como a loja abre o painel exatamente como a loja o enxerga. Ótimo para dar suporte sem pedir print."
+ },
+ {
+  "k": "c26-i",
+  "texto": "A Weethub também enxerga todos os creators."
+ },
+ {
+  "k": "c26-1",
+  "texto": "Em Creators, você vê quem está na base inteira, não só em uma loja."
+ },
+ {
+  "k": "c26-2",
+  "texto": "Procure por nome ou e-mail e filtre por empresa ou estado."
+ },
+ {
+  "k": "c26-3",
+  "texto": "Clique em Filtrar."
+ },
+ {
+  "k": "c26-4",
+  "texto": "Útil para confirmar se a mesma pessoa atua em mais de uma loja e para dar suporte a um creator."
+ },
+ {
+  "k": "c27-i",
+  "texto": "E acompanha a receita da plataforma."
+ },
+ {
+  "k": "c27-1",
+  "texto": "A tela Receita mostra o quanto a plataforma fatura, mês a mês."
+ },
+ {
+  "k": "c27-2",
+  "texto": "Na aba Por empresa, veja quanto cada cliente rende."
+ },
+ {
+  "k": "c28-1",
+  "texto": "Agora, um olhar por dentro do sistema."
+ },
+ {
+  "k": "c29-i",
+  "texto": "Veja o caminho de uma venda, da compra até a comissão."
+ },
+ {
+  "k": "c29-1",
+  "texto": "O cliente compra na loja usando o cupom do creator."
+ },
+ {
+  "k": "c29-2",
+  "texto": "A Nuvemshop confirma o pagamento do pedido."
+ },
+ {
+  "k": "c29-3",
+  "texto": "Ela avisa o WEECREA por webhook. A assinatura do aviso é conferida: aviso falso é descartado."
+ },
+ {
+  "k": "c29-4",
+  "texto": "O pedido é buscado e gravado. O mesmo aviso repetido não duplica nada."
+ },
+ {
+  "k": "c29-5",
+  "texto": "O sistema descobre de qual creator e de qual campanha é o pedido."
+ },
+ {
+  "k": "c29-6",
+  "texto": "A comissão nasce \"em retenção\" pelo número de dias configurado na loja."
+ },
+ {
+  "k": "c29-7",
+  "texto": "Passado o prazo, vira \"liberada\": pronta para pagar."
+ },
+ {
+  "k": "c29-8",
+  "texto": "A loja paga por fora e registra. Se o pedido for cancelado ou devolvido, a comissão é estornada."
+ },
+ {
+  "k": "c30-1",
+  "texto": "Um pedido pago de trezentos e oitenta e nove reais e noventa centavos."
+ },
+ {
+  "k": "c30-2",
+  "texto": "Tira-se o desconto do cupom, de trinta e oito reais e noventa e nove centavos."
+ },
+ {
+  "k": "c30-3",
+  "texto": "Sobram trezentos e cinquenta reais e noventa e um centavos, que são a base da comissão. O frete não entra."
+ },
+ {
+  "k": "c30-4",
+  "texto": "Numa campanha de quinze por cento, a comissão é de cinquenta e dois reais e sessenta e quatro centavos."
+ },
+ {
+  "k": "c30-5",
+  "texto": "Se o pedido for cancelado ou devolvido, a comissão é estornada automaticamente."
+ },
+ {
+  "k": "c31-i",
+  "texto": "E as atualizações do sistema vão ao ar de forma automática."
+ },
+ {
+  "k": "c31-1",
+  "texto": "Quando um Pull Request é mesclado na main, o GitHub Actions começa o \"Deploy do sistema\"."
+ },
+ {
+  "k": "c31-2",
+  "texto": "Primeiro roda a verificação de tipos e os testes. Se algo falhar, nada vai ao ar."
+ },
+ {
+  "k": "c31-3",
+  "texto": "Em seguida o build: em produção, as migrações do banco são aplicadas antes."
+ },
+ {
+  "k": "c31-4",
+  "texto": "O resultado é enviado à Vercel com o token guardado no segredo VERCEL_TOKEN."
+ },
+ {
+  "k": "c31-5",
+  "texto": "Em alguns minutos a nova versão está no ar. Para voltar, promova o deploy anterior na Vercel."
+ },
+ {
+  "k": "c32-1",
+  "texto": "Esta foi a WEECREA: campanhas, cupons, vídeos, vendas e comissões em um só lugar, para a loja, para o creator e para a Weethub."
+ },
+ {
+  "k": "c32-2",
+  "texto": "Vale lembrar que a conexão com a Nuvemshop ainda será validada em uma loja real, e que algumas telas ainda usam dados de demonstração."
+ },
+ {
+  "k": "c32-3",
+  "texto": "Obrigado por assistir."
+ }
+]

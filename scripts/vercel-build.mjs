@@ -10,4 +10,5 @@ if (process.env.VERCEL_ENV === 'production' && process.env.DATABASE_URL) {
 } else {
   console.log('[build] sem migração (não é produção ou sem DATABASE_URL)');
 }
+rodar('node scripts/publicar-manuais.mjs');
 rodar('npx next build');
