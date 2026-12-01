@@ -2,6 +2,7 @@
 import type { Centavos } from '@/contratos/tipos';
 import type { DadosExemplo } from '../../../dados-exemplo/gerar';
 import { diaEmSaoPaulo, somarDias } from '@/lib/datas';
+import { descreverVariacao, periodoAnterior, variacaoPercentual } from '@/dominio/comparativo';
 
 export interface FiltroPainel { de: string; ate: string; creatorId?: string; dias?: number }
 
@@ -33,22 +34,42 @@ const valorFaturado = (p: { totalCentavos: Centavos; devolvidoCentavos: Centavos
  * e a parte que veio pelos cupons de creator gerados pela plataforma. O filtro de creator só afeta a parte dos cupons.
  */
 export function faturamentoDaLoja(D: DadosExemplo, lojaId: string, f: FiltroPainel) {
-  const noPeriodo = (p: { pagoEm?: string }) => !!p.pagoEm && diaEmSaoPaulo(p.pagoEm) >= f.de && diaEmSaoPaulo(p.pagoEm) <= f.ate;
-  const pagos = D.pedidos.filter((p) => p.lojaId === lojaId && (p.estado === 'pago' || p.estado === 'devolvido_parcial') && noPeriodo(p));
-  const viaCupom = pagos.filter((p) => p.creatorId && (!f.creatorId || p.creatorId === f.creatorId));
-  const total = pagos.reduce((s, p) => s + valorFaturado(p), 0);
-  const cupons = viaCupom.reduce((s, p) => s + valorFaturado(p), 0);
+  const calcular = (de: string, ate: string) => {
+    const noPeriodo = (p: { pagoEm?: string }) => !!p.pagoEm && diaEmSaoPaulo(p.pagoEm) >= de && diaEmSaoPaulo(p.pagoEm) <= ate;
+    const pagos = D.pedidos.filter((p) => p.lojaId === lojaId && (p.estado === 'pago' || p.estado === 'devolvido_parcial') && noPeriodo(p));
+    const viaCupom = pagos.filter((p) => p.creatorId && (!f.creatorId || p.creatorId === f.creatorId));
+    const total = pagos.reduce((s, p) => s + valorFaturado(p), 0);
+    const cupons = viaCupom.reduce((s, p) => s + valorFaturado(p), 0);
+    return { total, pedidosTotal: pagos.length, cupons, pedidosCupons: viaCupom.length, semCupom: Math.max(0, total - cupons), pedidosSemCupom: pagos.length - viaCupom.length };
+  };
+  const atual = calcular(f.de, f.ate);
+  const ant = periodoAnterior(f.de, f.ate);
+  const anterior = calcular(ant.de, ant.ate);
   return {
-    total, pedidosTotal: pagos.length,
-    cupons, pedidosCupons: viaCupom.length,
-    semCupom: Math.max(0, total - cupons), pedidosSemCupom: pagos.length - viaCupom.length,
-    percentualCupons: total > 0 ? Math.round((cupons / total) * 1000) / 10 : 0,
+    ...atual,
+    percentualCupons: atual.total > 0 ? Math.round((atual.cupons / atual.total) * 1000) / 10 : 0,
+    anterior: { ...anterior, de: ant.de, ate: ant.ate },
+    variacao: {
+      total: descreverVariacao(variacaoPercentual(atual.total, anterior.total)),
+      cupons: descreverVariacao(variacaoPercentual(atual.cupons, anterior.cupons)),
+      semCupom: descreverVariacao(variacaoPercentual(atual.semCupom, anterior.semCupom)),
+    },
   };
 }
 
 export function painelDaLoja(D: DadosExemplo, lojaId: string, f: FiltroPainel) {
   const pedidos = pedidosPagos(D, lojaId, f);
   const vendas = pedidos.reduce((s, p) => s + valorVenda(p), 0);
+  const ant = periodoAnterior(f.de, f.ate);
+  const pedidosAnt = pedidosPagos(D, lojaId, { ...f, de: ant.de, ate: ant.ate });
+  const vendasAnt = pedidosAnt.reduce((s, p) => s + valorVenda(p), 0);
+  const ticket = pedidos.length ? Math.round(vendas / pedidos.length) : 0;
+  const ticketAnt = pedidosAnt.length ? Math.round(vendasAnt / pedidosAnt.length) : 0;
+  const variacoes = {
+    vendas: descreverVariacao(variacaoPercentual(vendas, vendasAnt)),
+    pedidos: descreverVariacao(variacaoPercentual(pedidos.length, pedidosAnt.length)),
+    ticket: descreverVariacao(variacaoPercentual(ticket, ticketAnt)),
+  };
   const creatorsAtivos = D.afiliacoes.filter((a) => a.lojaId === lojaId && a.status === 'aprovado').length;
   const videos = D.videos.filter((v) => v.lojaId === lojaId && (!f.creatorId || v.creatorId === f.creatorId)
     && diaEmSaoPaulo(v.enviadoEm) >= f.de && diaEmSaoPaulo(v.enviadoEm) <= f.ate).length;
@@ -96,7 +117,8 @@ export function painelDaLoja(D: DadosExemplo, lojaId: string, f: FiltroPainel) {
     .map((a) => ({ id: a.creatorId, nome: D.creators.find((c) => c.id === a.creatorId)?.nome ?? a.creatorId }));
 
   return {
-    indicadores: { vendas, pedidos: pedidos.length, ticket: pedidos.length ? Math.round(vendas / pedidos.length) : 0, creatorsAtivos, videos, aPagar },
+    indicadores: { vendas, pedidos: pedidos.length, ticket, creatorsAtivos, videos, aPagar },
+    variacoes,
     faturamento: faturamentoDaLoja(D, lojaId, f),
     serie, porSemana, rankingCreators, produtos, ufs, creatorsDoFiltro,
   };
