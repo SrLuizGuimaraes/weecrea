@@ -1,5 +1,5 @@
 'use client';
-// Biblioteca de vídeos da loja. Dono: M8. Estado da demonstração: aprovar, reprovar, coleções, .zip e envio funcionam sem gravar.
+// Biblioteca de vídeos da loja: aprovar, reprovar, coleções, .zip e envio, tudo gravado no banco. Dono: M8.
 import Link from 'next/link';
 import Form from 'next/form';
 import { Download, FolderPlus, LayoutGrid, List, Upload, X } from 'lucide-react';
@@ -10,17 +10,18 @@ import { useToast } from '@/componentes/toast';
 import type { Video } from '@/contratos/tipos';
 import { formatarData } from '@/lib/datas';
 import { baixarZip } from '@/lib/demo/baixar';
-import { useDemo } from '@/lib/demo/estado';
+import { useDados } from '@/lib/dados-reais-cliente';
 import { formatarCompacto } from '@/lib/demo/util';
 import { lerVideo } from '@/lib/miniatura';
-import { adicionarNaColecao, aprovarVideos, criarColecao, enviarVideo, removerDaColecao, reprovarVideo } from '@/modulos/m8-biblioteca/acoes';
+import { enviarArquivo } from '@/lib/upload-cliente';
+import { adicionarNaColecaoServidor, aprovarVideosServidor, criarColecaoServidor, enviarVideoLojaServidor, removerDaColecaoServidor, reprovarVideoServidor } from '@/modulos/m8-biblioteca/servidor';
 import { bibliotecaDaLoja, type FiltroBiblioteca } from '@/modulos/m8-biblioteca/dados';
 
 export type ParamsBiblioteca = FiltroBiblioteca & { modo?: string };
 const REDE = { instagram: 'Instagram', tiktok: 'TikTok' } as const;
 
 export function TelaBiblioteca({ lojaId, p }: { lojaId: string; p: ParamsBiblioteca }) {
-  const { D, mudar } = useDemo();
+  const { D, executar } = useDados();
   const toast = useToast();
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [zipando, setZipando] = useState<string | null>(null);
@@ -53,10 +54,10 @@ export function TelaBiblioteca({ lojaId, p }: { lojaId: string; p: ParamsBibliot
           <EnviarVideoLoja lojaId={lojaId} />
           <Modal titulo="Nova coleção" gatilho={<Botao variante="secundario"><FolderPlus size={16} />Nova coleção</Botao>}>
             {(fechar) => (
-              <form className="space-y-3" onSubmit={(e) => {
+              <form className="space-y-3" onSubmit={async (e) => {
                 e.preventDefault();
                 const nome = String(new FormData(e.currentTarget).get('nome'));
-                if (mudar((dd) => { criarColecao(dd, lojaId, nome, selecionados); }, `Coleção criada${selecionados.length ? ` com ${selecionados.length} vídeo(s)` : ''}`)) fechar();
+                if (await executar(() => criarColecaoServidor(nome, selecionados), `Coleção criada${selecionados.length ? ` com ${selecionados.length} vídeo(s)` : ''}`)) fechar();
               }}>
                 <Campo rotulo="Nome" name="nome" placeholder="Melhores para anúncio" required />
                 {!!selecionados.length && <p className="text-sm text-suave">Os {selecionados.length} vídeo(s) selecionados entram na coleção.</p>}
@@ -108,11 +109,11 @@ export function TelaBiblioteca({ lojaId, p }: { lojaId: string; p: ParamsBibliot
             {selecionados.length === visiveis.length && visiveis.length ? 'Limpar seleção' : 'Selecionar todos do filtro'}
           </Botao>
           {!!selecionados.length && <>
-            <Botao tamanho="p" variante="secundario" onClick={() => { let n = 0; mudar((dd) => { n = aprovarVideos(dd, lojaId, selecionados); }); toast(`${n} vídeo(s) aprovado(s)`); }}>Aprovar selecionados</Botao>
+            <Botao tamanho="p" variante="secundario" onClick={() => executar(() => aprovarVideosServidor(selecionados), (r) => `${r.n} vídeo(s) aprovado(s)`)}>Aprovar selecionados</Botao>
             {!!d.colecoes.length && (
               <select aria-label="Adicionar à coleção" className="h-8 rounded-controle border border-borda bg-superficie px-2 text-xs" value="" onChange={(e) => {
                 const id = e.target.value; if (!id) return;
-                let n = 0; if (mudar((dd) => { n = adicionarNaColecao(dd, lojaId, id, selecionados); })) toast(`${n} vídeo(s) adicionado(s) à coleção`);
+                void executar(() => adicionarNaColecaoServidor(id, selecionados), (r) => `${r.n} vídeo(s) adicionado(s) à coleção`);
               }}>
                 <option value="">Adicionar à coleção…</option>{d.colecoes.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
               </select>
@@ -162,29 +163,29 @@ export function TelaBiblioteca({ lojaId, p }: { lojaId: string; p: ParamsBibliot
 }
 
 function AcoesVideo({ lojaId, video: v, colecaoId }: { lojaId: string; video: Video; colecaoId?: string }) {
-  const { mudar } = useDemo();
+  const { executar } = useDados();
   return (
     <div className="flex flex-wrap gap-1">
-      {colecaoId && <Botao tamanho="p" variante="fantasma" aria-label="Tirar da coleção" onClick={() => mudar((d) => removerDaColecao(d, lojaId, colecaoId, v.id), 'Tirado da coleção')}><X size={14} /></Botao>}
+      {colecaoId && <Botao tamanho="p" variante="fantasma" aria-label="Tirar da coleção" onClick={() => executar(() => removerDaColecaoServidor(colecaoId, v.id), 'Tirado da coleção')}><X size={14} /></Botao>}
       {v.status !== 'reprovado' && (
         <Modal titulo="Reprovar vídeo" gatilho={<Botao tamanho="p" variante="fantasma">Reprovar</Botao>}>
           {(fechar) => (
-            <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (mudar((d) => reprovarVideo(d, lojaId, v.id, String(new FormData(e.currentTarget).get('motivo'))), 'Vídeo reprovado. O creator vê o motivo.')) fechar(); }}>
+            <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); if (await executar(() => reprovarVideoServidor(v.id, String(new FormData(e.currentTarget).get('motivo'))), 'Vídeo reprovado. O creator vê o motivo.')) fechar(); }}>
               <AreaTexto rotulo="Motivo (obrigatório)" name="motivo" required placeholder="O que precisa mudar" />
               <div className="flex justify-end"><Botao type="submit" variante="perigo">Reprovar</Botao></div>
             </form>
           )}
         </Modal>
       )}
-      {v.status !== 'aprovado' && <Botao tamanho="p" onClick={() => mudar((d) => { aprovarVideos(d, lojaId, [v.id]); }, 'Vídeo aprovado')}>Aprovar</Botao>}
+      {v.status !== 'aprovado' && <Botao tamanho="p" onClick={() => executar(() => aprovarVideosServidor([v.id]), 'Vídeo aprovado')}>Aprovar</Botao>}
     </div>
   );
 }
 
 function EnviarVideoLoja({ lojaId }: { lojaId: string }) {
-  const { D, mudar } = useDemo();
+  const { D, executar } = useDados();
   const toast = useToast();
-  const [lendo, setLendo] = useState(false);
+  const [progresso, setProgresso] = useState<string | null>(null);
   const campanhas = D.campanhas.filter((k) => k.lojaId === lojaId && k.status !== 'rascunho');
   return (
     <Modal titulo="Enviar vídeo recebido por fora" gatilho={<Botao variante="secundario"><Upload size={16} />Enviar vídeo</Botao>}>
@@ -194,21 +195,26 @@ function EnviarVideoLoja({ lojaId }: { lojaId: string }) {
           const f = new FormData(e.currentTarget);
           const arquivo = f.get('arquivo') as File | null;
           if (!arquivo || !arquivo.size) return toast('Escolha o arquivo do vídeo.', 'perigo');
-          setLendo(true);
-          const info = await lerVideo(arquivo).catch(() => null);
-          setLendo(false);
-          const ok = mudar((d) => {
-            enviarVideo(d, {
-              lojaId, origem: 'upload_loja', arquivoUrl: URL.createObjectURL(arquivo), tamanhoBytes: arquivo.size,
-              ...(info ? { miniaturaUrl: URL.createObjectURL(info.miniatura), duracaoSeg: info.duracaoSeg } : {}),
-              ...(f.get('campanhaId') ? { campanhaId: String(f.get('campanhaId')) } : {}),
-            });
-          }, 'Vídeo adicionado à biblioteca (só nesta sessão)');
+          let extra: { arquivoUrl: string; miniaturaUrl?: string; tamanhoBytes: number; duracaoSeg?: number };
+          try {
+            setProgresso('Lendo o vídeo…');
+            const info = await lerVideo(arquivo).catch(() => null);
+            setProgresso('Enviando… 0%');
+            const enviado = await enviarArquivo(arquivo, 'videos', (p) => setProgresso(`Enviando… ${p}%`));
+            const mini = info ? await enviarArquivo(info.miniatura, 'miniaturas', undefined, 'miniatura.jpg').catch(() => null) : null;
+            extra = { arquivoUrl: enviado.url, tamanhoBytes: arquivo.size, ...(mini ? { miniaturaUrl: mini.url } : {}), ...(info ? { duracaoSeg: info.duracaoSeg } : {}) };
+          } catch (erro) {
+            setProgresso(null);
+            return toast(erro instanceof Error ? erro.message : 'Não foi possível enviar o arquivo.', 'perigo');
+          }
+          setProgresso('Salvando…');
+          const ok = await executar(() => enviarVideoLojaServidor({ ...extra, ...(f.get('campanhaId') ? { campanhaId: String(f.get('campanhaId')) } : {}) }), 'Vídeo adicionado à biblioteca');
+          setProgresso(null);
           if (ok) fechar();
         }}>
-          <Campo rotulo="Arquivo" name="arquivo" type="file" accept="video/*" required ajuda="Fica só no seu navegador durante a demonstração." />
+          <Campo rotulo="Arquivo" name="arquivo" type="file" accept="video/*" required ajuda="Vídeos recebidos por WhatsApp ou e-mail entram já aprovados." />
           <Selecao rotulo="Campanha (opcional)" name="campanhaId" defaultValue=""><option value="">Sem campanha</option>{campanhas.map((k) => <option key={k.id} value={k.id}>{k.nome}</option>)}</Selecao>
-          <div className="flex justify-end"><Botao type="submit" disabled={lendo}>{lendo ? 'Lendo o vídeo…' : 'Enviar'}</Botao></div>
+          <div className="flex justify-end"><Botao type="submit" disabled={!!progresso}>{progresso ?? 'Enviar'}</Botao></div>
         </form>
       )}
     </Modal>

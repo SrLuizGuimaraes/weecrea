@@ -1,5 +1,6 @@
 'use client';
 // Campanhas do creator: disponíveis, participando, futuras e encerradas. Dono: M5. Estado da demonstração.
+import { Upload } from 'lucide-react';
 import { Abas, Botao, CabecalhoPagina, CaixaSelecao, Cartao, Etiqueta, EtiquetaStatus, Modal, Vazio } from '@/componentes';
 import { BarraProgresso } from '@/componentes/progresso';
 import { bpsParaTexto, formatarReais } from '@/dominio/dinheiro';
@@ -7,6 +8,7 @@ import { formatarData } from '@/lib/datas';
 import { useDados } from '@/lib/dados-reais-cliente';
 import { aceitarCampanhaServidor, recusarConviteServidor } from '@/modulos/m5-campanhas/servidor';
 import { campanhasDoCreator } from '@/modulos/m5-campanhas/dados';
+import { FormEnviarVideo } from '@/modulos/m8-biblioteca/form-enviar-video';
 
 const ENTREGA = { publicar: 'Publicar nas redes', entregar_arquivo: 'Entregar o arquivo do vídeo', publicar_e_entregar: 'Publicar e entregar o arquivo' };
 
@@ -36,6 +38,8 @@ export function TelaCampanhasCreator({ creatorId, aba: a }: { creatorId: string;
             const k = r.campanha;
             const aceita = r.participacao?.status === 'aceito';
             const convidado = r.participacao?.status === 'convidado';
+            const meusVideos = D.videos.filter((v) => v.campanhaId === k.id && v.creatorId === creatorId).length;
+            const podeEnviar = aceita && k.status === 'ativa';
             const taxa = aceita && r.participacao?.comissaoBpsNoAceite ? r.participacao.comissaoBpsNoAceite : k.comissaoBps;
             return (
               <Cartao key={k.id} titulo={<span id={k.id}>{k.nome}</span>} acao={<EtiquetaStatus status={aceita ? 'aceito' : convidado ? 'convidado' : k.status} />}>
@@ -48,7 +52,13 @@ export function TelaCampanhasCreator({ creatorId, aba: a }: { creatorId: string;
                 {aceita && k.metaIndividualCentavos && (
                   <BarraProgresso className="mt-3" valor={r.minhasVendas} total={k.metaIndividualCentavos} legenda={`Sua meta: ${formatarReais(r.minhasVendas)} de ${formatarReais(k.metaIndividualCentavos)}`} />
                 )}
+                {aceita && <p className="mt-2 text-xs text-suave">{meusVideos ? `${meusVideos} vídeo(s) enviado(s) nesta campanha` : 'Você ainda não enviou vídeo nesta campanha'}</p>}
                 <div className="mt-4 flex justify-end gap-2">
+                  {podeEnviar && (
+                    <Modal titulo={`Enviar vídeo: ${k.nome}`} gatilho={<Botao tamanho="p"><Upload size={14} />Enviar vídeo</Botao>}>
+                      {(fechar) => <FormEnviarVideo campanhas={[k]} campanhaInicial={k.id} aoEnviar={fechar} />}
+                    </Modal>
+                  )}
                   {convidado && <Botao tamanho="p" variante="fantasma" onClick={() => executar(() => recusarConviteServidor(k.id), 'Convite recusado')}>Recusar convite</Botao>}
                   <Modal largura="max-w-2xl" titulo={k.nome} gatilho={<Botao tamanho="p" variante={aceita || k.status !== 'ativa' ? 'secundario' : 'primario'}>{aceita || k.status !== 'ativa' ? 'Ver briefing' : 'Ver e aceitar'}</Botao>}>
                     {(fechar) => (
