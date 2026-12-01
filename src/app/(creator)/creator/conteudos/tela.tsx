@@ -1,13 +1,13 @@
 'use client';
 // Conteúdos do creator: envia vídeos das campanhas aceitas e acompanha a análise da loja. Dono: M8.
 import Link from 'next/link';
-import { Upload } from 'lucide-react';
+import { ExternalLink, Send, Upload } from 'lucide-react';
 import { Botao, CabecalhoPagina, Campo, EtiquetaStatus, Modal, Tabela, Td, Vazio } from '@/componentes';
 import { formatarData } from '@/lib/datas';
 import { useDados } from '@/lib/dados-reais-cliente';
 import { formatarNumero } from '@/lib/demo/util';
 import { FormEnviarVideo } from '@/modulos/m8-biblioteca/form-enviar-video';
-import { atualizarMetricasServidor } from '@/modulos/m8-biblioteca/servidor';
+import { atualizarMetricasServidor, informarPublicacaoServidor } from '@/modulos/m8-biblioteca/servidor';
 import { conteudosDoCreator } from '@/modulos/m8-biblioteca/dados';
 
 export function TelaConteudos({ creatorId }: { creatorId: string }) {
@@ -35,11 +35,28 @@ export function TelaConteudos({ creatorId }: { creatorId: string }) {
           {d.videos.map(({ video: v, campanha, loja }) => (
             <tr key={v.id}>
               <Td className="font-medium">{campanha?.nome ?? '—'}</Td><Td>{loja.nome}</Td>
-              <Td>{v.rede === 'tiktok' ? 'TikTok' : v.rede === 'instagram' ? 'Instagram' : 'Arquivo'} {v.formato && <span className="text-suave">· {v.formato}</span>}</Td>
+              <Td>{v.rede === 'tiktok' ? 'TikTok' : v.rede === 'instagram' ? 'Instagram' : <span className="text-suave">Ainda não postado</span>} {v.rede && v.formato && <span className="text-suave">· {v.formato}</span>}</Td>
               <Td><EtiquetaStatus status={v.status} />{v.motivoReprovacao && <div className="mt-1 max-w-48 text-xs text-perigo">{v.motivoReprovacao}</div>}</Td>
               <Td direita>{v.views ? formatarNumero(v.views) : '—'}</Td><Td direita>{v.curtidas ? formatarNumero(v.curtidas) : '—'}</Td>
               <Td>{formatarData(v.enviadoEm)}</Td>
               <Td>
+                <div className="flex flex-wrap items-center gap-1">
+                {v.status === 'aprovado' && (
+                  <Modal titulo={v.link ? 'Alterar o link da publicação' : 'Já postei'} gatilho={<Botao tamanho="p" variante={v.link ? 'fantasma' : 'primario'}><Send size={14} />{v.link ? 'Alterar link' : 'Já postei'}</Botao>}>
+                    {(fechar) => (
+                      <form className="space-y-3" onSubmit={async (e) => {
+                        e.preventDefault();
+                        const link = String(new FormData(e.currentTarget).get('link') ?? '');
+                        if (await executar(() => informarPublicacaoServidor(v.id, link), 'Publicação registrada. A loja já vê o link.')) fechar();
+                      }}>
+                        <p className="text-sm text-suave">A loja aprovou o seu vídeo. Depois de postar, cole aqui o link da publicação (Instagram ou TikTok).</p>
+                        <Campo rotulo="Link da publicação" name="link" type="url" required defaultValue={v.link} placeholder="https://www.instagram.com/reel/..." />
+                        <div className="flex justify-end"><Botao type="submit">Salvar link</Botao></div>
+                      </form>
+                    )}
+                  </Modal>
+                )}
+                {v.link && <a href={v.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs underline" aria-label="Abrir a publicação"><ExternalLink size={12} />Ver post</a>}
                 <Modal titulo="Atualizar métricas" gatilho={<Botao tamanho="p" variante="secundario">Métricas</Botao>}>
                   {(fechar) => (
                     <form className="space-y-3" onSubmit={async (e) => {
@@ -55,6 +72,7 @@ export function TelaConteudos({ creatorId }: { creatorId: string }) {
                     </form>
                   )}
                 </Modal>
+                </div>
               </Td>
             </tr>
           ))}

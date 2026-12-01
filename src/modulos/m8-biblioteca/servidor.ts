@@ -3,7 +3,7 @@
 // Cada uma confere quem está logado e a quem o dado pertence.
 import { revalidatePath } from 'next/cache';
 import { statusDaCampanha } from '@/dominio/campanha';
-import { validarEnvioVideo } from '@/dominio/video';
+import { validarEnvioVideo, validarLinkPublicacao } from '@/dominio/video';
 import { comoAcao, ErroDeRegra, type Resultado } from '@/lib/acao';
 import { exigirCreator, exigirLoja } from '@/lib/acesso';
 import { mapCampanha } from '@/lib/dados-reais';
@@ -58,6 +58,20 @@ export async function enviarVideoLojaServidor(f: { arquivoUrl: string; miniatura
     });
     atualizarTelas();
     return { id: v.id };
+  });
+}
+
+/** "Já postei": depois que a loja aprovou, o creator informa o link da publicação. A rede é descoberta pelo endereço. */
+export async function informarPublicacaoServidor(videoId: string, link: string): Promise<Resultado> {
+  return comoAcao(async () => {
+    const { creatorId } = await exigirCreator();
+    const v = await db.video.findFirst({ where: { id: videoId, creatorId }, select: { status: true } });
+    if (!v) throw new ErroDeRegra('Vídeo não encontrado.');
+    if (v.status !== 'aprovado') throw new ErroDeRegra('Só dá para informar o link depois que a loja aprovar o vídeo.');
+    const r = validarLinkPublicacao(link);
+    if (!r.ok) throw new ErroDeRegra(r.erro);
+    await db.video.update({ where: { id: videoId }, data: { link: r.link, rede: r.rede, formato: r.rede === 'tiktok' ? 'tiktok' : undefined, publicadoEm: new Date() } });
+    atualizarTelas();
   });
 }
 
