@@ -3,7 +3,7 @@
 //
 // Sempre limitado pela sessão: a loja só recebe os dados da própria loja; o creator só recebe os seus
 // e os números agregados das campanhas das lojas em que está afiliado.
-// Por enquanto traz só o que M5 a M7 precisam; comissões, pagamentos e coleções vêm vazios (M8, M10).
+// Traz o que M5 a M7 e o painel (M9) precisam; comissões só para leitura. Pagamentos e coleções vêm vazios (M8, M10).
 import 'server-only';
 import type { Afiliacao, Beneficio, Campanha, Creator, Loja, Participacao, Pedido, Produto, Video, Cupom } from '@/contratos/tipos';
 import { statusDaCampanha } from '@/dominio/campanha';
@@ -111,6 +111,13 @@ const vazio = (hoje: string): DadosExemplo => ({
 });
 
 /** Tudo da loja (visão da loja). */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const mapComissao = (c: any): DadosExemplo['comissoes'][number] => ({
+  id: c.id, lojaId: c.lojaId, creatorId: c.creatorId, pedidoId: c.pedidoId, ...(c.campanhaId ? { campanhaId: c.campanhaId } : {}),
+  baseCentavos: c.baseCentavos, taxaBps: c.taxaBps, valorCentavos: c.valorCentavos, tipo: c.tipo, status: c.status,
+  liberaEm: c.liberaEm.toISOString(), retida: c.retida, ...(c.pagamentoId ? { pagamentoId: c.pagamentoId } : {}),
+});
+
 export async function carregarDadosLoja(lojaId: string, hoje: string): Promise<DadosExemplo> {
   const [loja, afs, cupons, produtos, beneficios, campanhas, parts, pedidos, videos] = await Promise.all([
     db.loja.findUnique({ where: { id: lojaId } }),
@@ -125,6 +132,7 @@ export async function carregarDadosLoja(lojaId: string, hoje: string): Promise<D
   ]);
   const D = vazio(hoje);
   if (!loja) return D;
+  D.comissoes = (await db.comissao.findMany({ where: { lojaId } })).map(mapComissao);
   D.lojas = [mapLoja(loja)];
   D.afiliacoes = afs.map(mapAfiliacao);
   D.creators = afs.map((a) => mapCreator(a.creator));
@@ -171,7 +179,7 @@ export async function carregarDadosCreator(creatorId: string, hoje: string): Pro
   const campIds = campanhas.map((k) => k.id);
   const [parts, pedidos, videos] = await Promise.all([
     db.participacao.findMany({ where: { campanhaId: { in: campIds } } }),
-    db.pedido.findMany({ where: { campanhaId: { in: campIds } }, include: { itens: true } }),
+    db.pedido.findMany({ where: { OR: [{ campanhaId: { in: campIds } }, { creatorId }] }, include: { itens: true } }),
     db.video.findMany({ where: { campanhaId: { in: campIds } } }),
   ]);
   D.creators = [mapCreator(creator)];

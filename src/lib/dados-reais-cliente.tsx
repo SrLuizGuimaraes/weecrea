@@ -42,3 +42,8 @@ export function useDados(): Contexto {
   if (!c) throw new Error('useDados fora do ProvedorDados');
   return c;
 }
+
+/** Para telas usadas com e sem dados reais (ex.: painel): devolve o contexto, ou null fora do ProvedorDados. */
+export function useDadosOpcional(): Contexto | null {
+  return useContext(Ctx);
+}

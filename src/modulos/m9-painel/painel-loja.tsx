@@ -9,6 +9,8 @@ import type { Variacao } from '@/dominio/comparativo';
 import { formatarData } from '@/lib/datas';
 import { formatarNumero } from '@/lib/demo/util';
 import { useDemo } from '@/lib/demo/estado';
+import { useDadosOpcional } from '@/lib/dados-reais-cliente';
+import { ReceitaPorCupom } from './receita-por-cupom';
 import Form from 'next/form';
 import { Pessoa } from '@/componentes/avatar';
 import { lerFiltro, painelDaLoja } from './dados';
@@ -21,7 +23,10 @@ function Comparativo({ v }: { v: Variacao }) {
 export type ParamsPainel = { dias?: string; de?: string; ate?: string; creator?: string; visao?: string };
 
 export function PainelLoja({ lojaId, params, base }: { lojaId: string; params: ParamsPainel; base: string }) {
-  const { D } = useDemo();
+  // Dados reais quando a página carrega do banco (ProvedorDados); senão, os dados de exemplo.
+  const real = useDadosOpcional();
+  const { D: demo } = useDemo();
+  const D = real?.D ?? demo;
   const f = lerFiltro(D, params);
   const d = painelDaLoja(D, lojaId, f);
   const fat = d.faturamento;
@@ -92,6 +97,8 @@ export function PainelLoja({ lojaId, params, base }: { lojaId: string; params: P
         <CartaoIndicador rotulo="Vídeos recebidos" valor={i.videos} icone={<Film size={14} />} />
         <CartaoIndicador rotulo="Comissões a pagar" valor={formatarReais(i.aPagar)} icone={<Wallet size={14} />} />
       </div>
+
+      <ReceitaPorCupom D={D} lojaId={lojaId} f={f} />
 
       <Abas ativa={visao} abas={[
         { chave: 'periodo', rotulo: 'Por período', href: link({ visao: 'periodo' }) },

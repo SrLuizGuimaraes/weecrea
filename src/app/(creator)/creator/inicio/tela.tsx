@@ -8,11 +8,15 @@ import { BarraProgresso } from '@/componentes/progresso';
 import { linkDoCupom } from '@/dominio/cupom';
 import { bpsParaTexto, formatarReais } from '@/dominio/dinheiro';
 import { useDemo } from '@/lib/demo/estado';
+import { useDadosOpcional } from '@/lib/dados-reais-cliente';
+import { CuponsDoCreator } from '@/modulos/m9-painel/cupons-creator';
 import { formatarData } from '@/lib/datas';
 import { inicioDoCreator } from '@/modulos/m9-painel/dados';
 
 export function TelaInicio({ creatorId, nome, lojaId }: { creatorId: string; nome: string; lojaId?: string }) {
-  const { D } = useDemo();
+  const real = useDadosOpcional();
+  const { D: demo } = useDemo();
+  const D = real?.D ?? demo;
   const d = inicioDoCreator(D, creatorId, lojaId);
   const primeiro = nome.split(' ')[0];
   const link = d.cupom ? linkDoCupom(d.loja?.nuvemshopUrl, d.cupom.codigo) : undefined;
@@ -77,6 +81,7 @@ export function TelaInicio({ creatorId, nome, lojaId }: { creatorId: string; nom
           ) : <p className="text-sm text-suave">Nenhum convite novo.</p>}
         </Cartao>
       </div>
+      <CuponsDoCreator D={D} creatorId={creatorId} />
     </>
   );
 }

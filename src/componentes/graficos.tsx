@@ -74,3 +74,32 @@ export function MapaBrasil({ valores, rotuloValor = (n: number) => `${n} creator
     </svg>
   );
 }
+
+/** Rosca (donut) com o total no centro. <GraficoRosca fatias={[{ rotulo: 'MARINA10', valor: 3800, cor: 'var(--cor-destaque)' }]} centro="R$ 38,00" /> */
+export function GraficoRosca({ fatias, centro, legendaCentro, tamanho = 180 }: {
+  fatias: { rotulo: string; valor: number; cor: string }[]; centro?: string; legendaCentro?: string; tamanho?: number;
+}) {
+  const total = fatias.reduce((s, f) => s + f.valor, 0) || 1;
+  const r = 40, c = 2 * Math.PI * r;
+  let acumulado = 0;
+  return (
+    <div className="relative mx-auto" style={{ width: tamanho, height: tamanho }}>
+      <svg viewBox="0 0 100 100" className="size-full -rotate-90" role="img" aria-label="Participação de cada cupom">
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--cor-superficie-2)" strokeWidth="14" />
+        {fatias.map((f) => {
+          const parte = (f.valor / total) * c;
+          const el = <circle key={f.rotulo} cx="50" cy="50" r={r} fill="none" stroke={f.cor} strokeWidth="14"
+            strokeDasharray={`${parte} ${c - parte}`} strokeDashoffset={-acumulado}><title>{f.rotulo}</title></circle>;
+          acumulado += parte;
+          return el;
+        })}
+      </svg>
+      {centro && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span className="text-sm font-bold tabular-nums">{centro}</span>
+          {legendaCentro && <span className="text-[11px] text-suave">{legendaCentro}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
