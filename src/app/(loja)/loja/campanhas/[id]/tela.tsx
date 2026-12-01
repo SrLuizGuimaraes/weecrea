@@ -32,8 +32,11 @@ export function TelaDetalheCampanha({ lojaId, id, aba = 'participantes' }: { loj
                   if (!ids.length) return;
                   if (await executar(() => convidarCreatorsServidor(k.id, ids), `${ids.length} convite(s) enviado(s)`)) fechar();
                 }}>
-                  {d.convidaveis.length ? d.convidaveis.map((c) => <CaixaSelecao key={c.id} name="creatorIds" value={c.id} rotulo={c.nome} className="flex" />)
-                    : <p className="text-sm text-suave">Todos os creators aprovados já estão na campanha.</p>}
+                  {d.convidaveis.length ? (
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {d.convidaveis.map((c) => <CaixaSelecao key={c.id} name="creatorIds" value={c.id} rotulo={c.nome} className="flex w-full gap-3 rounded-controle border border-borda px-3 py-2.5 hover:bg-superficie-2" />)}
+                    </div>
+                  ) : <p className="text-sm text-suave">Todos os creators aprovados já estão na campanha.</p>}
                   <p className="text-xs text-suave">Cada convidado vê a campanha na área dele.</p>
                   <div className="flex justify-end"><Botao type="submit" disabled={!d.convidaveis.length}>Enviar convites</Botao></div>
                 </form>
