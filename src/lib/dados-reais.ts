@@ -130,6 +130,7 @@ export async function carregarDadosLoja(lojaId: string, hoje: string): Promise<D
   if (!loja) return D;
   D.lojas = [mapLoja(loja)];
   D.categoriasSugeridas = (await db.categoriaSugerida.findMany({ where: { lojaId }, orderBy: { criadoEm: 'asc' } })).map(mapCategoriaSugerida);
+  D.colecoes = (await db.colecao.findMany({ where: { lojaId } })).map((c) => ({ id: c.id, lojaId: c.lojaId, nome: c.nome, videoIds: c.videoIds }));
   D.afiliacoes = afs.map(mapAfiliacao);
   D.creators = afs.map((a) => mapCreator(a.creator));
   D.cupons = cupons.map(mapCupom);
