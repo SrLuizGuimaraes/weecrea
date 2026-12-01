@@ -9,6 +9,7 @@ import { formatarData } from '@/lib/datas';
 import { useDados } from '@/lib/dados-reais-cliente';
 import { cancelarCampanhaServidor, convidarCreatorsServidor } from '@/modulos/m5-campanhas/servidor';
 import { campanhaDaLoja } from '@/modulos/m5-campanhas/dados';
+import { AcoesDeStatusCampanha } from '@/modulos/m5-campanhas/acoes-status';
 
 const ENTREGA = { publicar: 'Publicar nas redes', entregar_arquivo: 'Entregar o arquivo', publicar_e_entregar: 'Publicar e entregar o arquivo' };
 
@@ -54,8 +55,11 @@ export function TelaDetalheCampanha({ lojaId, id, aba = 'participantes' }: { loj
             </Modal>
           )}
           <BotaoLink href={`/loja/campanhas/${k.id}/editar`}><Pencil size={16} />Editar</BotaoLink>
+          <AcoesDeStatusCampanha campanha={k} />
         </>} />
 
+      {k.status === 'rascunho' && <div className="mb-6"><Aviso tom="info" titulo="Rascunho">Os creators ainda não veem esta campanha. Publique quando estiver pronta.</Aviso></div>}
+      {k.status === 'cancelada' && <div className="mb-6"><Aviso tom="aviso" titulo="Campanha cancelada">Os creators não veem mais esta campanha. Use Reativar para voltar a valer pelas datas (edite o fim se o prazo já passou).</Aviso></div>}
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-cartao border border-borda bg-superficie p-4 sm:col-span-2">
           <p className="text-xs text-suave">Meta geral</p>

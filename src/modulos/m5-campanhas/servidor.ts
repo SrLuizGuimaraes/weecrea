@@ -2,7 +2,7 @@
 // Ações de campanhas e benefícios no banco (M5). Cada uma confere quem está logado e a qual loja o dado pertence.
 import { revalidatePath } from 'next/cache';
 import type { Beneficio, Campanha } from '@/contratos/tipos';
-import { campanhaVisivelPara, statusDaCampanha, validarEdicaoCampanhaAtiva } from '@/dominio/campanha';
+import { campanhaVisivelPara, motivoParaNaoExcluir, motivoParaNaoVoltarARascunho, statusAoPublicar, statusDaCampanha, validarEdicaoCampanhaAtiva, type VinculosCampanha } from '@/dominio/campanha';
 import { comoAcao, ErroDeRegra, type Resultado } from '@/lib/acao';
 import { exigirCreator, exigirLoja } from '@/lib/acesso';
 import { mapCampanha, mapParticipacao } from '@/lib/dados-reais';
@@ -148,6 +148,58 @@ export async function recusarConviteServidor(campanhaId: string): Promise<Result
   return comoAcao(async () => {
     const { creatorId } = await exigirCreator();
     await db.participacao.updateMany({ where: { campanhaId, creatorId, status: 'convidado' }, data: { status: 'recusado' } });
+    atualizarTelas();
+  });
+}
+
+/** Campanha da loja logada e o que já está ligado a ela (aceites, vendas e vídeos). */
+async function campanhaComVinculos(id: string) {
+  const { lojaId } = await exigirLoja();
+  const k = await db.campanha.findFirst({ where: { id, lojaId } });
+  if (!k) throw new ErroDeRegra('Campanha não encontrada.');
+  const [aceitos, pedidos, videos] = await Promise.all([
+    db.participacao.count({ where: { campanhaId: id, status: 'aceito' } }),
+    db.pedido.count({ where: { campanhaId: id } }),
+    db.video.count({ where: { campanhaId: id } }),
+  ]);
+  const vinculos: VinculosCampanha = { aceitos, pedidos, videos };
+  return { k, campanha: mapCampanha(k), vinculos };
+}
+
+/** Publica um rascunho ou reativa uma cancelada: o status volta a seguir as datas. */
+export async function publicarOuReativarCampanhaServidor(id: string): Promise<Resultado<{ status: string }>> {
+  return comoAcao(async () => {
+    const { campanha } = await campanhaComVinculos(id);
+    if (campanha.status !== 'rascunho' && campanha.status !== 'cancelada') throw new ErroDeRegra('A campanha já está publicada.');
+    let status: Campanha['status'];
+    try { status = statusAoPublicar(campanha, diaEmSaoPaulo()); } catch (e) { throw new ErroDeRegra((e as Error).message); }
+    await db.campanha.update({ where: { id }, data: { status } });
+    atualizarTelas();
+    return { status };
+  });
+}
+
+/** Volta para rascunho (some para os creators) enquanto ninguém aceitou e nenhuma venda entrou. */
+export async function voltarParaRascunhoServidor(id: string): Promise<Resultado> {
+  return comoAcao(async () => {
+    const { campanha, vinculos } = await campanhaComVinculos(id);
+    const motivo = motivoParaNaoVoltarARascunho({ ...campanha, status: statusDaCampanha(campanha, diaEmSaoPaulo()) }, vinculos);
+    if (motivo) throw new ErroDeRegra(motivo);
+    await db.campanha.update({ where: { id }, data: { status: 'rascunho' } });
+    atualizarTelas();
+  });
+}
+
+/** Exclui de vez a campanha sem histórico (convites pendentes saem junto). Com histórico, use cancelar. */
+export async function excluirCampanhaServidor(id: string): Promise<Resultado> {
+  return comoAcao(async () => {
+    const { vinculos } = await campanhaComVinculos(id);
+    const motivo = motivoParaNaoExcluir(vinculos);
+    if (motivo) throw new ErroDeRegra(motivo);
+    await db.$transaction([
+      db.participacao.deleteMany({ where: { campanhaId: id } }),
+      db.campanha.delete({ where: { id } }),
+    ]);
     atualizarTelas();
   });
 }
