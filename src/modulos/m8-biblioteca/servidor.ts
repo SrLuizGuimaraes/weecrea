@@ -2,7 +2,6 @@
 // Ações de vídeos no banco (M8): o creator envia e atualiza métricas; a loja aprova, reprova e monta coleções.
 // Cada uma confere quem está logado e a quem o dado pertence.
 import { revalidatePath } from 'next/cache';
-import type { Rede } from '@/contratos/tipos';
 import { statusDaCampanha } from '@/dominio/campanha';
 import { validarEnvioVideo } from '@/dominio/video';
 import { comoAcao, ErroDeRegra, type Resultado } from '@/lib/acao';
@@ -14,11 +13,11 @@ import { db } from '@/lib/db';
 const atualizarTelas = () => { revalidatePath('/loja/biblioteca'); revalidatePath('/creator/conteudos'); revalidatePath('/creator/campanhas'); revalidatePath('/loja/campanhas'); };
 
 export interface EnvioDoCreator {
-  campanhaId: string; rede: Rede; formato?: 'reels' | 'story' | 'feed';
-  link?: string; arquivoUrl?: string; miniaturaUrl?: string; tamanhoBytes?: number; duracaoSeg?: number;
+  campanhaId: string;
+  arquivoUrl: string; miniaturaUrl?: string; tamanhoBytes?: number; duracaoSeg?: number;
 }
 
-/** O creator envia um vídeo de uma campanha em que está aceito e que está ativa. Entra em análise. */
+/** O creator envia o arquivo de um vídeo (ainda não postado) de uma campanha em que está aceito e ativa. Entra em análise. */
 export async function enviarVideoCreatorServidor(f: EnvioDoCreator): Promise<Resultado<{ id: string }>> {
   return comoAcao(async () => {
     const { creatorId } = await exigirCreator();
@@ -29,13 +28,12 @@ export async function enviarVideoCreatorServidor(f: EnvioDoCreator): Promise<Res
     if (participacao?.status !== 'aceito') throw new ErroDeRegra('Você não está nesta campanha.');
     const k = mapCampanha(campanha);
     if (statusDaCampanha(k, hojeSP()) !== 'ativa') throw new ErroDeRegra('Esta campanha não está ativa: só dá para enviar vídeos enquanto ela estiver valendo.');
-    const r = validarEnvioVideo({ entrega: k.entrega, link: f.link, arquivoUrl: f.arquivoUrl, miniaturaUrl: f.miniaturaUrl });
+    const r = validarEnvioVideo({ arquivoUrl: f.arquivoUrl, miniaturaUrl: f.miniaturaUrl });
     if (!r.ok) throw new ErroDeRegra(r.erro);
     const v = await db.video.create({
       data: {
-        lojaId: campanha.lojaId, campanhaId: campanha.id, creatorId, origem: 'creator', rede: f.rede,
-        formato: f.rede === 'tiktok' ? 'tiktok' : (f.formato ?? 'reels'),
-        link: r.dado.link ?? null, arquivoUrl: r.dado.arquivoUrl ?? null, miniaturaUrl: r.dado.miniaturaUrl ?? null,
+        lojaId: campanha.lojaId, campanhaId: campanha.id, creatorId, origem: 'creator',
+        arquivoUrl: r.dado.arquivoUrl, miniaturaUrl: r.dado.miniaturaUrl ?? null,
         duracaoSeg: f.duracaoSeg ?? null, tamanhoBytes: f.tamanhoBytes ?? null,
         tags: campanha.tags, status: 'em_analise', direito: k.entrega !== 'publicar' ? 'organico_e_anuncio' : 'organico',
       },
@@ -50,11 +48,11 @@ export async function enviarVideoLojaServidor(f: { arquivoUrl: string; miniatura
   return comoAcao(async () => {
     const { lojaId } = await exigirLoja();
     if (f.campanhaId && !(await db.campanha.findFirst({ where: { id: f.campanhaId, lojaId }, select: { id: true } }))) throw new ErroDeRegra('Campanha não encontrada.');
-    const r = validarEnvioVideo({ entrega: 'entregar_arquivo', arquivoUrl: f.arquivoUrl, miniaturaUrl: f.miniaturaUrl });
+    const r = validarEnvioVideo({ arquivoUrl: f.arquivoUrl, miniaturaUrl: f.miniaturaUrl });
     if (!r.ok) throw new ErroDeRegra(r.erro);
     const v = await db.video.create({
       data: {
-        lojaId, campanhaId: f.campanhaId || null, origem: 'upload_loja', arquivoUrl: r.dado.arquivoUrl ?? null, miniaturaUrl: r.dado.miniaturaUrl ?? null,
+        lojaId, campanhaId: f.campanhaId || null, origem: 'upload_loja', arquivoUrl: r.dado.arquivoUrl, miniaturaUrl: r.dado.miniaturaUrl ?? null,
         duracaoSeg: f.duracaoSeg ?? null, tamanhoBytes: f.tamanhoBytes ?? null, status: 'aprovado', direito: 'organico',
       },
     });
