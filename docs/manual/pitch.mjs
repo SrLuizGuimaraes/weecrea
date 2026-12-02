@@ -4,6 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ciclo } from './apresentacao.mjs';
+import { demos as du } from './usuario.mjs';
 
 const slide = (tema, corpo, extra = '') => `<section class="slide s-${tema}"${extra}>${corpo}</section>`;
 const a = (i, html, tag = 'div', cls = '') => `<${tag} class="a ${cls}" style="--i:${i}">${html}</${tag}>`;
@@ -36,6 +37,7 @@ const tela = (arq, alt) => DEMOS[arq]
   ? `<div class="jan m-${arq}"><div class="jan-b"><i></i><i></i><i></i></div><div class="vp"><div class="pg"><img src="pitch/full/${arq}.jpg" alt="${alt}">${arq === 'biblioteca' ? previas : ''}</div><div class="cur"><span class="rip"></span>${SETA}</div></div></div>`
   : `<div class="jan"><div class="jan-b"><i></i><i></i><i></i></div><img src="pitch/img/${arq}.jpg" alt="${alt}"></div>`;
 const comTela = (tema, kick, titulo, pontos, arq, alt) => slide(tema, `${a(0, kick, 'span', 'kick')}<div class="dois"><div>${a(1, titulo, 'h2')}<ul>${pontos.map((p, i) => a(2 + i, p, 'li')).join('')}</ul></div>${a(3, tela(arq, alt))}</div>`);
+const comDemo = (tema, kick, titulo, pontos, d) => slide(tema, `${a(0, kick, 'span', 'kick')}<div class="dois"><div>${a(1, titulo, 'h2')}<ul>${pontos.map((p, i) => a(2 + i, p, 'li')).join('')}</ul></div>${a(3, d)}</div>`);
 const cartoes = (lista, cls = 'g3') => `<div class="grid ${cls}">${lista.map((c, i) => a(2 + i, `<div class="ic">${c[0]}</div><b>${c[1]}</b><p>${c[2]}</p>`, 'div', 'card ' + (c[3] || ''))).join('')}</div>`;
 
 const slides = [
@@ -47,6 +49,7 @@ const slides = [
 
   slide('claro', `${a(0, 'O ciclo completo', 'span', 'kick')}${a(1, 'Do convite à <em>comissão</em>', 'h2')}<div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:10px">${a(2, `<div style="width:730px">${ciclo}</div>`)}</div>`),
 
+  comDemo('claro', 'Para o creator', 'Entrar é <em>simples</em>', ['Link ou QR code da loja, sem instalar nada', 'Aprovado na hora se cumpre os critérios', 'O cupom nasce sozinho na Nuvemshop'], du.dCadastro),
   comTela('preto', 'Para a loja', 'Campanhas com <em>meta e comissão</em>', ['Produtos, datas, metas e comissão por campanha', 'Aberta a todos os aprovados ou só a convidados', 'Convite por link e QR code; recusa só pelo lojista'], 'form', 'Formulário Nova campanha'),
   comTela('claro', 'Vídeos', 'Todos os vídeos num <em>só lugar</em>', ['O creator envia o arquivo, dentro da campanha', 'A loja aprova, reprova com motivo e baixa em .zip', 'Depois de aprovado, o creator informa o link com “Já postei”'], 'biblioteca', 'Biblioteca de vídeos'),
   comTela('preto', 'Produtos sugeridos', 'A loja <em>orienta</em> o que divulgar', ['Categorias como “Mais vendidos” e “Lançamentos”', 'O creator vê as categorias com o cupom para copiar', 'Produtos vêm direto da Nuvemshop'], 'sugeridos', 'Categorias de produtos sugeridos'),
