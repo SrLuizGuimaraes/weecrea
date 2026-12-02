@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEECREA — Pitch para os sócios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<style>
+:root { --preto:#0B0B0B; --amarelo:#FDD406; --lilas:#B388FF; --claro:#F8F8F8; --tinta:#5E4E00; }
+* { box-sizing:border-box; margin:0; }
+html, body { height:100%; background:#000; overflow:hidden; font-family:'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; }
+#palco { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; overflow:hidden; background:var(--preto); }
+.slide { position:absolute; inset:0; padding:128px 128px 150px; display:flex; flex-direction:column; opacity:0; visibility:hidden; transition:opacity .5s ease, visibility 0s .5s; }
+.slide.on { opacity:1; visibility:visible; transition:opacity .5s ease; }
+.dark { background:var(--preto); color:#fff; }
+.light { background:var(--claro); color:var(--preto); }
+.accent { background:var(--amarelo); color:var(--preto); }
+h1 { font-size:116px; line-height:1.04; font-weight:800; letter-spacing:-2px; }
+h2 { font-size:72px; line-height:1.08; font-weight:800; letter-spacing:-1.5px; }
+h3 { font-size:40px; line-height:1.15; font-weight:700; letter-spacing:-.5px; }
+p { font-size:32px; line-height:1.4; }
+.eyebrow { font-size:28px; font-weight:700; letter-spacing:3px; color:var(--amarelo); margin-bottom:24px; }
+.light .eyebrow { color:var(--tinta); } .accent .eyebrow { color:var(--preto); }
+.sub { color:#D1D5DB; margin-top:32px; font-size:40px; max-width:1300px; } .light .sub { color:#4B5563; }
+.logo { width:540px; height:180px; object-fit:contain; margin-left:-60px; margin-bottom:24px; }
+/* animações de entrada: cada item ganha --i e entra em sequência */
+.a { opacity:0; transform:translateY(40px); }
+.on .a { animation:sobe .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i,0) * 140ms + 200ms); }
+@keyframes sobe { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
+.cards { display:flex; gap:32px; margin-top:56px; }
+.card { flex:1; padding:40px; border-radius:24px; background:#1C1C1C; }
+.light .card { background:#fff; border:2px solid #E5E7EB; }
+.card h3 { margin-bottom:16px; } .card p { font-size:30px; color:#D1D5DB; } .light .card p { color:#4B5563; }
+.tag { font-size:24px; font-weight:700; color:var(--amarelo); margin-bottom:16px; letter-spacing:1px; } .light .tag { color:var(--tinta); }
+.steps { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; margin-top:56px; }
+.step { padding:36px; border-radius:24px; background:#1C1C1C; }
+.step .n { font-size:72px; font-weight:800; color:var(--amarelo); line-height:1; margin-bottom:16px; }
+.step p { font-size:30px; color:#F3F4F6; }
+.cols { display:flex; gap:48px; margin-top:56px; }
+.col { flex:1; } .col h3 { margin-bottom:20px; }
+.col ul { padding-left:36px; font-size:30px; line-height:1.5; } .col li { margin-bottom:10px; }
+.col li::marker { color:var(--amarelo); } .light .col li::marker { color:var(--tinta); }
+.ok { color:#86EFAC; } .pend { color:var(--amarelo); }
+.ph { color:var(--lilas); font-weight:700; } .light .ph { color:#5B3BA8; }
+/* telas reais */
+.shot { display:flex; align-items:center; gap:56px; flex:1; }
+.shot .txt { width:520px; flex:none; }
+.shot .txt h2 { font-size:64px; margin-bottom:24px; }
+.shot .txt p { font-size:30px; color:#D1D5DB; }
+.janela { position:relative; width:1090px; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 0 2px #2a2a2a; flex:none; }
+.janela .barra { height:36px; background:#1c1c1c; display:flex; align-items:center; gap:10px; padding:0 16px; }
+.janela .barra i { width:12px; height:12px; border-radius:50%; background:#444; }
+.janela .barra i:nth-child(1){ background:#ff5f57 } .janela .barra i:nth-child(2){ background:#febc2e } .janela .barra i:nth-child(3){ background:#28c840 }
+.janela .tela { position:relative; }
+.janela img { display:block; width:100%; }
+.on .janela { animation:janela 1s cubic-bezier(.2,.8,.2,1) both; animation-delay:.35s; }
+@keyframes janela { from { opacity:0; transform:translateX(120px) scale(.94); } to { opacity:1; transform:none; } }
+/* destaque animado sobre a tela */
+.dest { position:absolute; border:5px solid var(--amarelo); border-radius:14px; box-shadow:0 0 0 9999px rgba(0,0,0,0); opacity:0; pointer-events:none; }
+.on .dest { animation:dest 3.2s ease-in-out 1.6s infinite; }
+@keyframes dest { 0% { opacity:0; transform:scale(1.08); } 15% { opacity:1; transform:scale(1); box-shadow:0 0 0 9999px rgba(0,0,0,.35); } 75% { opacity:1; box-shadow:0 0 0 9999px rgba(0,0,0,.35); } 100% { opacity:0; box-shadow:0 0 0 9999px rgba(0,0,0,0); } }
+.legenda { position:absolute; left:128px; right:128px; bottom:56px; display:flex; justify-content:space-between; font-size:22px; font-weight:700; letter-spacing:3px; color:#9CA3AF; }
+.light .legenda { color:#6B7280; } .accent .legenda { color:var(--preto); }
+.barra-prog { position:absolute; left:0; top:0; height:8px; background:var(--amarelo); transition:width .4s; z-index:5; }
+#ajuda { position:absolute; right:40px; bottom:20px; font-size:20px; color:#6B7280; z-index:6; }
+#nav { position:absolute; inset:0; z-index:4; display:flex; } #nav div { flex:1; cursor:pointer; }
+.barra-prog, #ajuda, .legenda { pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="barra-prog" id="prog"></div>
+  <div id="slides"></div>
+  <div id="nav"><div id="ant"></div><div id="prox"></div></div>
+  <div id="ajuda">← → navegar · F tela cheia</div>
+</div>
+<script>
+// Cada slide é um objeto; o desenho e as animações vêm das classes acima.
+var IMG = 'pitch/img/';
+function tela(arq, alt, dest) {
+  var d = dest ? '<div class="dest" style="left:' + dest[0] + '%;top:' + dest[1] + '%;width:' + dest[2] + '%;height:' + dest[3] + '%"></div>' : '';
+  return '<div class="janela"><div class="barra"><i></i><i></i><i></i></div><div class="tela"><img src="' + IMG + arq + '.jpg" alt="' + alt + '">' + d + '</div></div>';
+}
+function shot(sec, titulo, texto, arq, alt, dest) {
+  return { cls:'dark', html:'<p class="eyebrow a" style="--i:0">' + sec + '</p><div class="shot"><div class="txt"><h2 class="a" style="--i:1">' + titulo + '</h2><p class="a" style="--i:2">' + texto + '</p></div>' + tela(arq, alt, dest) + '</div>' };
+}
+function cards(cls, eyebrow, titulo, lista) {
+  var c = lista.map(function (x, i) { return '<div class="card a" style="--i:' + (i + 2) + '"><p class="tag">' + x[0] + '</p><h3>' + x[1] + '</h3><p>' + x[2] + '</p></div>'; }).join('');
+  return { cls:cls, html:'<p class="eyebrow a" style="--i:0">' + eyebrow + '</p><h2 class="a" style="--i:1">' + titulo + '</h2><div class="cards">' + c + '</div>' };
+}
+function cols(cls, eyebrow, titulo, listas) {
+  var c = listas.map(function (l, i) { return '<div class="col a" style="--i:' + (i + 2) + '"><h3 class="' + (l[2] || '') + '">' + l[0] + '</h3><ul>' + l[1].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>'; }).join('');
+  return { cls:cls, html:'<p class="eyebrow a" style="--i:0">' + eyebrow + '</p><h2 class="a" style="--i:1">' + titulo + '</h2><div class="cols">' + c + '</div>' };
+}
+var S = [
+  { cls:'dark', html:'<div style="flex:1;display:flex;flex-direction:column;justify-content:center"><img class="logo a" style="--i:0" src="' + IMG + 'logo-escuro.png" alt="WEECREA"><p class="eyebrow a" style="--i:1">WEETHUB CREATORS</p><h1 class="a" style="--i:2">Creators, cupom e comissão num só lugar</h1><p class="sub a" style="--i:3">A plataforma que conecta lojas Nuvemshop a creators de vídeo.</p></div>' },
+  cards('light', 'O PROBLEMA', 'Trabalhar com creators ainda é manual', [
+    ['CUPONS', 'Criados um a um', 'A loja cria o cupom na Nuvemshop e anota em planilha de quem é cada um.'],
+    ['VÍDEOS', 'Perdidos no chat', 'Vídeos chegam por WhatsApp e e-mail, sem aprovação nem biblioteca.'],
+    ['COMISSÃO', 'Calculada na mão', 'Ninguém sabe ao certo quanto cada creator vendeu, nem quanto deve.']]),
+  cards('dark', 'A SOLUÇÃO', 'Um sistema, três entradas', [
+    ['LOJA', 'Cria e acompanha', 'Campanhas, aprovação de creators, biblioteca de vídeos, faturamento e comissões.'],
+    ['CREATOR', 'Divulga e recebe', 'Cupom próprio, produtos sugeridos, envio de vídeo e extrato do que ganhou.'],
+    ['WEETHUB', 'Enxerga tudo', 'Painel com lojas, creators e receita da plataforma.']]),
+  { cls:'dark', html:'<p class="eyebrow a" style="--i:0">COMO FUNCIONA</p><h2 class="a" style="--i:1">Da campanha à comissão, sem planilha</h2><div class="steps">' + [
+    'A loja conecta a Nuvemshop e cria a campanha.', 'Convida creators por link ou QR code.', 'Cadastro aprovado na hora se atende aos critérios, senão vai para análise.',
+    'O creator recebe o cupom, aceita e envia o vídeo.', 'As vendas com o cupom entram no painel.', 'O sistema calcula a comissão e a loja registra o pagamento.'
+  ].map(function (t, i) { return '<div class="step a" style="--i:' + (i + 2) + '"><p class="n">' + (i + 1) + '</p><p>' + t + '</p></div>'; }).join('') + '</div>' },
+  shot('TELA · LOJA', 'Conexão com a Nuvemshop', 'A loja conecta a Nuvemshop, traz os produtos e passa a receber os pedidos feitos com cupom.', 'conexoes', 'Tela Conexões com a Nuvemshop conectada', [23, 22, 70, 21]),
+  shot('TELA · LOJA', 'Campanhas', 'A loja cria campanhas com meta, comissão e benefícios, e acompanha o realizado.', 'campanha', 'Tela Campanhas da loja', [23, 24, 35, 22]),
+  shot('TELA · LOJA', 'Nova campanha', 'Nome, datas, meta, comissão, quem pode participar, tipo de entrega e os produtos da campanha.', 'form', 'Formulário Nova campanha', [23, 24, 70, 40]),
+  shot('TELA · LOJA', 'Página de cadastro e convite', 'Cada loja tem sua página de cadastro de creators, com link e QR code para convidar.', 'config', 'Configurações com página de cadastro, link e QR code', [57, 12, 36, 52]),
+  shot('TELA · LOJA', 'Aprovação de creators', 'Quem não atende aos critérios fica na fila com o motivo. A loja aprova ou recusa.', 'creators', 'Tela Creators com cadastro em análise', [82, 28, 16, 10]),
+  cols('light', 'PARA A LOJA', 'Controle total do que o creator entrega', [
+    ['Campanhas e creators', ['Campanhas com meta, comissão, datas e benefícios', 'Convite por link ou QR code', 'Critérios de aprovação automática', 'Recusa feita só pelo lojista', 'Categorias de produtos sugeridos']],
+    ['Resultado e vídeos', ['Faturamento total e quanto veio dos cupons', 'Comparativo % com o período anterior', 'Ranking de creators e produtos', 'Biblioteca de vídeos com aprovação', 'Comissões a pagar e extrato']]]),
+  shot('TELA · LOJA', 'Produtos sugeridos', 'O lojista monta categorias com os produtos que quer ver divulgados pelos creators.', 'sugeridos', 'Aba Sugeridos com categorias de produtos', [23, 24, 70, 48]),
+  shot('TELA · LOJA', 'Painel de vendas', 'O total faturado pela loja e, em destaque, quanto veio dos cupons dos creators, com o comparativo do período anterior.', 'painel', 'Painel da loja com faturamento e cupons em destaque', [47, 41, 21.5, 15]),
+  shot('TELA · LOJA', 'Biblioteca de vídeos', 'Os vídeos dos creators chegam para análise. A loja filtra, aprova, reprova e baixa em .zip.', 'biblioteca', 'Biblioteca com vídeos de creators', [23, 47, 14, 48]),
+  shot('TELA · LOJA', 'Financeiro', 'Extrato de comissões por pedido, com o que está liberado, em retenção, pago e estornado.', 'financeiro', 'Tela Financeiro com extrato de comissões', [23, 24, 70, 14]),
+  cols('dark', 'PARA O CREATOR', 'Tudo que precisa para divulgar e receber', [
+    ['Divulgar', ['Cupom próprio e link da loja na Nuvemshop', 'Campanhas com briefing e benefícios', 'Produtos sugeridos pela loja']],
+    ['Enviar e receber', ['Envia o vídeo na campanha, antes de postar', 'Depois da aprovação, informa o link com “Já postei”', 'Vê vendas, meta e comissão no painel']]]),
+  shot('TELA · CREATOR', 'Início do creator', 'O cupom e o link da loja para copiar, vendas, comissão, posição e o progresso das metas.', 'creator', 'Início do creator com cupom MARINA10', [23, 17, 70, 24]),
+  shot('TELA · CREATOR', 'Produtos sugeridos', 'O creator vê o que a loja quer divulgar e copia o cupom para ganhar comissão em cada venda.', 'cprodutos', 'Produtos sugeridos do creator', [23, 19, 70, 58]),
+  shot('TELA · CREATOR', 'Conteúdos', 'O creator envia o vídeo, acompanha a análise da loja e, depois de aprovado, informa o link da publicação.', 'conteudos', 'Conteúdos do creator', [76, 33, 18, 20]),
+  cards('light', 'CONFIANÇA', 'Regras que protegem a loja e o creator', [
+    ['SÓ PEDIDO PAGO', 'Comissão justa', 'Só vira comissão a venda paga. Cancelou, estorna.'],
+    ['RETENÇÃO', '7 dias de espera', 'A comissão fica retida pelo prazo da loja (padrão 7 dias) antes de liberar.'],
+    ['APROVAÇÃO', 'Recusa humana', 'O sistema aprova sozinho, mas nunca recusa. Quem recusa é o lojista.']]),
+  shot('TELA · WEETHUB', 'Painel Weethub', 'Empresas, creators na base, vendas com creators e a receita mensal estimada da plataforma.', 'weethub', 'Painel Weethub', [23, 17, 70, 14]),
+  shot('TELA · WEETHUB', 'Receita da plataforma', 'Receita por mês e por empresa. Planos e faturas reais entram numa próxima etapa.', 'receita', 'Receita da Weethub', [23, 34, 70, 40]),
+  cols('dark', 'ONDE ESTAMOS', 'O que já funciona e o que falta', [
+    ['Pronto', ['Sistema no ar, com as três áreas', 'Ciclo completo: campanha, convite, cupom, vídeo, comissão', '152 testes automáticos e publicação automática', 'Manuais, apresentação e vídeo narrado'], 'ok'],
+    ['Falta para vender', ['Testar com uma loja Nuvemshop real', 'Gravar comissão a partir de pedidos reais', 'Configurar produção: banco, e-mail e armazenamento de vídeo', 'Terminar telas ainda em modo demonstração'], 'pend']]),
+  cards('light', 'MODELO DE NEGÓCIO', 'Como a Weethub ganha dinheiro', [
+    ['OPÇÃO A', 'Mensalidade da loja', 'Plano fixo por loja: <span class="ph">[R$ __ / mês]</span>'],
+    ['OPÇÃO B', '% sobre vendas', 'Percentual das vendas vindas de creators: <span class="ph">[__ %]</span>'],
+    ['OPÇÃO C', 'Híbrido', 'Mensalidade menor mais percentual: <span class="ph">[definir]</span>']]),
+  { cls:'accent', html:'<div style="flex:1;display:flex;flex-direction:column;justify-content:center"><img class="logo a" style="--i:0" src="' + IMG + 'logo-claro.png" alt="WEECREA"><p class="eyebrow a" style="--i:1">PRÓXIMOS PASSOS</p><h2 class="a" style="--i:2">O que precisamos decidir hoje</h2><div class="cols"><div class="col a" style="--i:3"><ul><li>Escolher a loja piloto para o teste real</li><li>Definir o modelo de preço</li><li>Combinar responsáveis e prazo para colocar em produção</li></ul></div></div></div>' }
+];
+var box = document.getElementById('slides');
+S.forEach(function (s, i) {
+  var d = document.createElement('section');
+  d.className = 'slide ' + s.cls;
+  d.innerHTML = s.html + (i && i < S.length - 1 ? '<div class="legenda"><span>WEECREA</span><span>' + (i + 1) + ' / ' + S.length + '</span></div>' : '');
+  box.appendChild(d);
+});
+var els = box.children, atual = -1;
+function ir(n) {
+  n = Math.max(0, Math.min(S.length - 1, n));
+  if (n === atual) return;
+  if (atual >= 0) els[atual].classList.remove('on');
+  atual = n;
+  void els[n].offsetWidth;
+  els[n].classList.add('on');
+  document.getElementById('prog').style.width = ((n + 1) / S.length * 100) + '%';
+  history.replaceState(null, '', '#' + (n + 1));
+}
+function ajustar() {
+  var k = Math.min(innerWidth / 1920, innerHeight / 1080), p = document.getElementById('palco');
+  p.style.transform = 'translate(' + (-960 * k) + 'px,' + (-540 * k) + 'px) scale(' + k + ')';
+}
+addEventListener('resize', ajustar); ajustar();
+document.getElementById('prox').onclick = function () { ir(atual + 1); };
+document.getElementById('ant').onclick = function () { ir(atual - 1); };
+addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); ir(atual + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(atual - 1);
+  else if (e.key === 'Home') ir(0); else if (e.key === 'End') ir(S.length - 1);
+  else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+});
+var ts = 0;
+addEventListener('touchstart', function (e) { ts = e.touches[0].clientX; });
+addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - ts; if (Math.abs(d) > 50) ir(atual + (d < 0 ? 1 : -1)); });
+ir((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
