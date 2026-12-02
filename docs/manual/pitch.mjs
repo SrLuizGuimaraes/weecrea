@@ -48,11 +48,9 @@ const slides = [
 
   slide('preto', `${a(0, 'O problema', 'span', 'kick')}${a(1, 'Creators resolvem, mas a gestão é <em>manual</em>', 'h2')}${cartoes([['✍️', 'Posts um a um', 'Cada post é combinado individualmente com cada creator.'], ['🧮', 'Planilha', 'O acompanhamento fica em planilha, sem visão de quem entrega e vende.'], ['💬', 'WhatsApp e ligação', 'A conversa se espalha por mensagem e telefone, e nada fica registrado.'], ['😮‍💨', 'O lojista desanima', 'No médio e longo prazo, o trabalho manual faz o lojista abandonar os creators.', 'y']], 'g4')}`),
 
-  slide('claro', `${a(0, 'O mercado', 'span', 'kick')}${a(1, 'Nosso <em>diferencial</em> frente ao mercado', 'h2')}${cartoes([['🏷️', 'Concorrentes', 'Há empresas no mercado que já entregam o que propomos.'], ['💸', 'Mais caro, e sem o creator', 'Elas custam mais, e o lojista ainda precisa conseguir o creator por conta própria.'], ['⭐', 'Nosso diferencial', 'Facilita a gestão e permite prospectar a base do próprio cliente: quem já tem o produto (sem custo de envio de um novo) e provavelmente já gosta da marca.', 'y']])}`),
 
   slide('preto', `${a(0, 'A solução', 'span', 'kick')}${a(1, 'Uma plataforma, <em>três áreas</em>', 'h2')}${cartoes([['🏬', 'Loja', 'Cria campanhas, aprova creators, vê vídeos e vendas e paga as comissões.', 'y'], ['🎬', 'Creator', 'Divulga com o cupom, envia vídeos e acompanha o que vai receber.'], ['🧭', 'Weethub', 'Administra as empresas, acompanha o uso e a receita da plataforma.']])}`),
 
-  slide('claro', `${a(0, 'O ciclo completo', 'span', 'kick')}${a(1, 'Do convite à <em>comissão</em>', 'h2')}<div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:10px">${a(2, `<div style="width:730px">${ciclo}</div>`)}</div>`),
 
   comDemo('claro', 'Para o creator', 'Entrar é <em>simples</em>', ['Link ou QR code da loja, sem instalar nada', 'Aprovado na hora se cumpre os critérios', 'O cupom nasce sozinho na Nuvemshop'], du.dCadastro),
   comDemo('preto', 'Para a loja', 'Conectar leva <em>minutos</em>', ['Um clique em Conectar e autorizar na Nuvemshop', 'Produtos e pedidos recentes chegam sozinhos', 'Cupons criados direto na loja'], du.dConexoes),
@@ -65,7 +63,6 @@ const slides = [
   comTela('preto', 'Produtos sugeridos', 'A loja <em>orienta</em> o que divulgar', ['Categorias como “Mais vendidos” e “Lançamentos”', 'O creator vê as categorias com o cupom para copiar', 'Produtos vêm direto da Nuvemshop'], 'sugeridos', 'Categorias de produtos sugeridos'),
 
   comDemo('preto', 'Vendas', 'Cada venda encontra <em>o seu creator</em>', ['O cupom identifica o creator e a campanha', 'Aviso assinado da Nuvemshop, sem duplicar', 'Conferência diária recupera o que faltar'], da.dFluxoPedido),
-  slide('claro', `${a(0, 'Comissão', 'span', 'kick')}${a(1, 'Calculada sozinha, <em>sem erro de planilha</em>', 'h2')}<div class="conta">${[['Pedido pago (valor dos produtos)', '<b>R$ 389,90</b>', ''], ['Desconto do cupom', '<b>− R$ 38,99</b>', ''], ['Base da comissão (sem frete)', '<b>R$ 350,91</b>', ''], ['Comissão da campanha: 15%', '<b>R$ 52,64</b>', 't'], ['Pedido cancelado ou devolvido', '<b>Estorno automático</b>', 'e']].map((l, i) => a(2 + i, `<span>${l[0]}</span>${l[1]}`, 'div', 'l ' + l[2])).join('')}</div>${a(8, 'A comissão fica em retenção por alguns dias (padrão: 7) antes de ser liberada para pagamento.', 'p', 'lead')}`),
 
   comTela('preto', 'Resultados', 'Quanto veio <em>dos cupons</em>', ['Total faturado pela loja e a parte via cupons, em destaque', 'Comparativo com o período anterior', 'Ranking de creators e produtos mais vendidos'], 'painel', 'Painel de vendas da loja'),
   comTela('claro', 'Financeiro', 'Pagar com <em>controle</em>', ['Retido, liberado, pago e estornado', 'Extrato de cada venda, com a comissão e o status', 'Pagamento registrado pela loja'], 'financeiro', 'Financeiro da loja'),
