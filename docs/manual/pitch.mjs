@@ -48,6 +48,8 @@ const slides = [
 
   slide('preto', `${a(0, 'O problema', 'span', 'kick')}${a(1, 'Creators resolvem, mas a gestão é <em>manual</em>', 'h2')}${cartoes([['✍️', 'Posts um a um', 'Cada post é combinado individualmente com cada creator.'], ['🧮', 'Planilha', 'O acompanhamento fica em planilha, sem visão de quem entrega e vende.'], ['💬', 'WhatsApp e ligação', 'A conversa se espalha por mensagem e telefone, e nada fica registrado.'], ['😮‍💨', 'O lojista desanima', 'No médio e longo prazo, o trabalho manual faz o lojista abandonar os creators.', 'y']], 'g4')}`),
 
+  slide('claro', `${a(0, 'O mercado', 'span', 'kick')}${a(1, 'Nosso <em>diferencial</em> frente ao mercado', 'h2')}${cartoes([['🏷️', 'Concorrentes', 'Há empresas no mercado que já entregam o que propomos.'], ['💸', 'Mais caro, e sem o creator', 'Elas custam mais, e o lojista ainda precisa conseguir o creator por conta própria.'], ['⭐', 'Nosso diferencial', 'Facilita a gestão e permite prospectar a base do próprio cliente: quem já tem o produto (sem custo de envio de um novo) e provavelmente já gosta da marca.', 'y']])}`),
+
   slide('preto', `${a(0, 'A solução', 'span', 'kick')}${a(1, 'Uma plataforma, <em>três áreas</em>', 'h2')}${cartoes([['🏬', 'Loja', 'Cria campanhas, aprova creators, vê vídeos e vendas e paga as comissões.', 'y'], ['🎬', 'Creator', 'Divulga com o cupom, envia vídeos e acompanha o que vai receber.'], ['🧭', 'Weethub', 'Administra as empresas, acompanha o uso e a receita da plataforma.']])}`),
 
   slide('claro', `${a(0, 'O ciclo completo', 'span', 'kick')}${a(1, 'Do convite à <em>comissão</em>', 'h2')}<div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:10px">${a(2, `<div style="width:730px">${ciclo}</div>`)}</div>`),
