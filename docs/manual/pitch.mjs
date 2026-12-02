@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ciclo } from './apresentacao.mjs';
 import { demos as du } from './usuario.mjs';
+import { demos as da } from './admin.mjs';
 
 const slide = (tema, corpo, extra = '') => `<section class="slide s-${tema}"${extra}>${corpo}</section>`;
 const a = (i, html, tag = 'div', cls = '') => `<${tag} class="a ${cls}" style="--i:${i}">${html}</${tag}>`;
@@ -41,7 +42,7 @@ const comDemo = (tema, kick, titulo, pontos, d) => slide(tema, `${a(0, kick, 'sp
 const cartoes = (lista, cls = 'g3') => `<div class="grid ${cls}">${lista.map((c, i) => a(2 + i, `<div class="ic">${c[0]}</div><b>${c[1]}</b><p>${c[2]}</p>`, 'div', 'card ' + (c[3] || ''))).join('')}</div>`;
 
 const slides = [
-  slide('preto', `${a(0, '<img class="logo-g" src="assets/logo-escuro.svg" alt="WEECREA">')}${a(1, 'Creators que vendem.<br><em>Comissão que se calcula sozinha.</em>', 'h2', 'capa-h')}${a(2, 'Plataforma para a loja gerir creators, cupons, vídeos e comissões, ligada à Nuvemshop.', 'p', 'lead')}${a(3, 'Weethub Creators · Pitch para os sócios', 'span', 'kick')}`),
+  slide('preto', `${a(0, '<img class="logo-g" src="assets/logo-escuro.svg" alt="WEECREA">')}${a(1, 'Creators que vendem.<br><em>Comissão que se calcula sozinha.</em>', 'h2', 'capa-h')}${a(2, 'Plataforma para a loja gerir creators, cupons, vídeos e comissões, ligada à Nuvemshop.', 'p', 'lead')}${a(3, 'Weethub Creators', 'span', 'kick')}`),
 
   slide('claro', `${a(0, 'O problema', 'span', 'kick')}${a(1, 'Vender com creators ainda é <em>trabalho manual</em>', 'h2')}${cartoes([['🎟️', 'Cupons na mão', 'Um cupom criado por vez, na loja, para cada creator.'], ['📱', 'Vídeos espalhados', 'Chegam por WhatsApp, e-mail e direct, e se perdem.'], ['🧮', 'Comissão em planilha', 'Conta de cabeça, com erro quando há cancelamento.'], ['❓', 'Sem visão', 'Difícil saber quem realmente vende e quanto pagar.']], 'g4')}`),
 
@@ -50,14 +51,21 @@ const slides = [
   slide('claro', `${a(0, 'O ciclo completo', 'span', 'kick')}${a(1, 'Do convite à <em>comissão</em>', 'h2')}<div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:10px">${a(2, `<div style="width:730px">${ciclo}</div>`)}</div>`),
 
   comDemo('claro', 'Para o creator', 'Entrar é <em>simples</em>', ['Link ou QR code da loja, sem instalar nada', 'Aprovado na hora se cumpre os critérios', 'O cupom nasce sozinho na Nuvemshop'], du.dCadastro),
+  comDemo('preto', 'Para a loja', 'Conectar leva <em>minutos</em>', ['Um clique em Conectar e autorizar na Nuvemshop', 'Produtos e pedidos recentes chegam sozinhos', 'Cupons criados direto na loja'], du.dConexoes),
+  comDemo('claro', 'Convite', 'Convidar por <em>link ou QR code</em>', ['Cada loja tem a sua página de cadastro', 'Link e QR code prontos para divulgar', 'Convite por e-mail para quem você já conhece'], du.dConvite),
+  comDemo('preto', 'Para a loja', 'A loja <em>decide</em> quem entra', ['Critérios: seguidores, engajamento, redes', 'Aprovação automática ou análise manual', 'O sistema nunca recusa sozinho'], du.dCreators),
   comTela('preto', 'Para a loja', 'Campanhas com <em>meta e comissão</em>', ['Produtos, datas, metas e comissão por campanha', 'Aberta a todos os aprovados ou só a convidados', 'Convite por link e QR code; recusa só pelo lojista'], 'form', 'Formulário Nova campanha'),
+  comDemo('claro', 'Para o creator', 'Aceitar a campanha é <em>um clique</em>', ['O convite chega com briefing e benefícios', 'O creator vê meta, comissão e prazo', 'Aceitou, já pode enviar vídeos'], du.dAceitar),
+  comDemo('preto', 'Para o creator', 'Enviar o vídeo <em>antes de postar</em>', ['O creator manda o arquivo dentro da campanha', 'A loja aprova ou reprova com motivo', 'Aprovado, é só postar e informar o link'], du.dVideo),
   comTela('claro', 'Vídeos', 'Todos os vídeos num <em>só lugar</em>', ['O creator envia o arquivo, dentro da campanha', 'A loja aprova, reprova com motivo e baixa em .zip', 'Depois de aprovado, o creator informa o link com “Já postei”'], 'biblioteca', 'Biblioteca de vídeos'),
   comTela('preto', 'Produtos sugeridos', 'A loja <em>orienta</em> o que divulgar', ['Categorias como “Mais vendidos” e “Lançamentos”', 'O creator vê as categorias com o cupom para copiar', 'Produtos vêm direto da Nuvemshop'], 'sugeridos', 'Categorias de produtos sugeridos'),
 
+  comDemo('preto', 'Vendas', 'Cada venda encontra <em>o seu creator</em>', ['O cupom identifica o creator e a campanha', 'Aviso assinado da Nuvemshop, sem duplicar', 'Conferência diária recupera o que faltar'], da.dFluxoPedido),
   slide('claro', `${a(0, 'Comissão', 'span', 'kick')}${a(1, 'Calculada sozinha, <em>sem erro de planilha</em>', 'h2')}<div class="conta">${[['Pedido pago (valor dos produtos)', '<b>R$ 389,90</b>', ''], ['Desconto do cupom', '<b>− R$ 38,99</b>', ''], ['Base da comissão (sem frete)', '<b>R$ 350,91</b>', ''], ['Comissão da campanha: 15%', '<b>R$ 52,64</b>', 't'], ['Pedido cancelado ou devolvido', '<b>Estorno automático</b>', 'e']].map((l, i) => a(2 + i, `<span>${l[0]}</span>${l[1]}`, 'div', 'l ' + l[2])).join('')}</div>${a(8, 'A comissão fica em retenção por alguns dias (padrão: 7) antes de ser liberada para pagamento.', 'p', 'lead')}`),
 
   comTela('preto', 'Resultados', 'Quanto veio <em>dos cupons</em>', ['Total faturado pela loja e a parte via cupons, em destaque', 'Comparativo com o período anterior', 'Ranking de creators e produtos mais vendidos'], 'painel', 'Painel de vendas da loja'),
   comTela('claro', 'Financeiro', 'Pagar com <em>controle</em>', ['Retido, liberado, pago e estornado', 'Extrato de cada venda, com a comissão e o status', 'Pagamento registrado pela loja'], 'financeiro', 'Financeiro da loja'),
+  comDemo('claro', 'Para o creator', 'Saber <em>quanto vai receber</em>', ['Em retenção, a receber e recebido', 'Extrato de cada venda e comissão', 'Dados de pagamento guardados com segurança'], du.dFinCreator),
   comTela('preto', 'Weethub', 'Visão de <em>toda a plataforma</em>', ['Empresas, creators, vendas e receita', 'Cadastro de empresas e convite do dono', 'Receita por mês e por empresa'], 'weethub', 'Painel Weethub'),
 
 
