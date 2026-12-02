@@ -36,6 +36,10 @@
   });
   document.querySelector('.b-prox').addEventListener('click', prox);
   document.querySelector('.b-ant').addEventListener('click', ant);
+  // Mouse (TV/projetor): clique esquerdo avança, clique direito volta.
+  const deBotao = (e) => e.target.closest && e.target.closest('.nav, button, a, input, select, textarea');
+  addEventListener('click', (e) => { if (e.button === 0 && !deBotao(e)) prox(); });
+  addEventListener('contextmenu', (e) => { e.preventDefault(); if (!deBotao(e)) ant(); });
   let x0 = null;
   addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) (dx < 0 ? prox : ant)(); x0 = null; });
